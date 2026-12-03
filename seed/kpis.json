@@ -1,0 +1,385 @@
+{
+  "version": 2,
+  "generatedAt": "2026-11-25",
+  "kpis": [
+    {
+      "name": "RRC建立成功率",
+      "unit": "%",
+      "expression": "sum(pmRrcConnEstabSucc)/(sum(pmRrcConnEstabAtt)-sum(pmRrcConnEstabAttReatt))",
+      "deps": [
+        "pmRrcConnEstabSucc",
+        "pmRrcConnEstabAtt",
+        "pmRrcConnEstabAttReatt"
+      ],
+      "family": "plain",
+      "direction": "low",
+      "warnValue": 99,
+      "critValue": 98,
+      "enabled": true,
+      "domain": "access"
+    },
+    {
+      "name": "RRC重建成功率",
+      "unit": "%",
+      "expression": "sum(pmRrcConnReestSucc)/sum(pmRrcConnReestAtt)",
+      "deps": [
+        "pmRrcConnReestSucc",
+        "pmRrcConnReestAtt"
+      ],
+      "family": "plain",
+      "direction": "low",
+      "warnValue": 95,
+      "critValue": 90,
+      "enabled": true,
+      "domain": "access"
+    },
+    {
+      "name": "S1信令连接建立成功率",
+      "unit": "%",
+      "expression": "sum(pmS1SigConnEstabSucc)/sum(pmS1SigConnEstabAtt)",
+      "deps": [
+        "pmS1SigConnEstabSucc",
+        "pmS1SigConnEstabAtt"
+      ],
+      "family": "plain",
+      "direction": "low",
+      "warnValue": 99.5,
+      "critValue": 99,
+      "enabled": true,
+      "domain": "access"
+    },
+    {
+      "name": "E-RAB建立成功率",
+      "unit": "%",
+      "expression": "sum(pmErabEstabSuccInit)/sum(pmErabEstabAttInit)",
+      "deps": [
+        "pmErabEstabSuccInit",
+        "pmErabEstabAttInit"
+      ],
+      "family": "plain",
+      "direction": "low",
+      "warnValue": 99.5,
+      "critValue": 99,
+      "enabled": true,
+      "domain": "access"
+    },
+    {
+      "name": "RRC连接建立请求次数",
+      "unit": "次",
+      "expression": "sum(pmRrcConnEstabAtt)",
+      "deps": [
+        "pmRrcConnEstabAtt"
+      ],
+      "family": "plain",
+      "direction": "high",
+      "warnValue": null,
+      "critValue": null,
+      "enabled": true,
+      "domain": "access"
+    },
+    {
+      "name": "UE上下文掉线率",
+      "unit": "%",
+      "expression": "sum(pmUeCtxtRelAbnormalEnbAct)/(sum(pmUeCtxtRelNormalEnbAct)+sum(pmUeCtxtRelAbnormalEnbAct))",
+      "deps": [
+        "pmUeCtxtRelAbnormalEnbAct",
+        "pmUeCtxtRelNormalEnbAct"
+      ],
+      "family": "plain",
+      "direction": "high",
+      "warnValue": 5,
+      "critValue": 8,
+      "enabled": true,
+      "domain": "drop"
+    },
+    {
+      "name": "E-RAB掉线率",
+      "unit": "%",
+      "expression": "sum(pmErabRelAbnormalEnbAct)/(sum(pmErabRelNormalEnbAct)+sum(pmErabRelAbnormalEnbAct))",
+      "deps": [
+        "pmErabRelAbnormalEnbAct",
+        "pmErabRelNormalEnbAct"
+      ],
+      "family": "plain",
+      "direction": "high",
+      "warnValue": 5,
+      "critValue": 8,
+      "enabled": true,
+      "domain": "drop"
+    },
+    {
+      "name": "上下文异常释放次数",
+      "unit": "次",
+      "expression": "sum(pmUeCtxtRelAbnormalEnbAct)",
+      "deps": [
+        "pmUeCtxtRelAbnormalEnbAct"
+      ],
+      "family": "plain",
+      "direction": "high",
+      "warnValue": null,
+      "critValue": null,
+      "enabled": true,
+      "domain": "drop"
+    },
+    {
+      "name": "掉话率",
+      "unit": "%",
+      "expression": "sum(pmErabRelAbnormalEnbAct)/sum(pmErabEstabSuccInit)",
+      "deps": [
+        "pmErabRelAbnormalEnbAct",
+        "pmErabEstabSuccInit"
+      ],
+      "family": "plain",
+      "direction": "high",
+      "warnValue": 1,
+      "critValue": 2,
+      "enabled": true,
+      "domain": "call"
+    },
+    {
+      "name": "同频切换准备成功率",
+      "unit": "%",
+      "expression": "sum(pmCellHoPrepSuccLteIntraF)/sum(pmCellHoPrepAttLteIntraF)",
+      "deps": [
+        "pmCellHoPrepSuccLteIntraF",
+        "pmCellHoPrepAttLteIntraF"
+      ],
+      "family": "plain",
+      "direction": "low",
+      "warnValue": 99.5,
+      "critValue": 99,
+      "enabled": true,
+      "domain": "handover"
+    },
+    {
+      "name": "同频切换执行成功率",
+      "unit": "%",
+      "expression": "sum(pmCellHoExeSuccLteIntraF)/sum(pmCellHoExeAttLteIntraF)",
+      "deps": [
+        "pmCellHoExeSuccLteIntraF",
+        "pmCellHoExeAttLteIntraF"
+      ],
+      "family": "plain",
+      "direction": "low",
+      "warnValue": 99,
+      "critValue": 98,
+      "enabled": true,
+      "domain": "handover"
+    },
+    {
+      "name": "异频切换准备成功率",
+      "unit": "%",
+      "expression": "sum(pmCellHoPrepSuccLteInterF)/sum(pmCellHoPrepAttLteInterF)",
+      "deps": [
+        "pmCellHoPrepSuccLteInterF",
+        "pmCellHoPrepAttLteInterF"
+      ],
+      "family": "plain",
+      "direction": "low",
+      "warnValue": 99.5,
+      "critValue": 99,
+      "enabled": true,
+      "domain": "handover"
+    },
+    {
+      "name": "异频切换执行成功率",
+      "unit": "%",
+      "expression": "sum(pmCellHoExeSuccLteInterF)/sum(pmCellHoExeAttLteInterF)",
+      "deps": [
+        "pmCellHoExeSuccLteInterF",
+        "pmCellHoExeAttLteInterF"
+      ],
+      "family": "plain",
+      "direction": "low",
+      "warnValue": 99,
+      "critValue": 98,
+      "enabled": true,
+      "domain": "handover"
+    },
+    {
+      "name": "切换执行总次数",
+      "unit": "次",
+      "expression": "sum(pmCellHoExeAttLteIntraF)+sum(pmCellHoExeAttLteInterF)",
+      "deps": [
+        "pmCellHoExeAttLteIntraF",
+        "pmCellHoExeAttLteInterF"
+      ],
+      "family": "plain",
+      "direction": "high",
+      "warnValue": null,
+      "critValue": null,
+      "enabled": true,
+      "domain": "handover"
+    },
+    {
+      "name": "VOLTE语音话务量",
+      "unit": "Erl",
+      "expression": "sum(case when DCVECTOR_INDEX=1 then pmErabQciLevSum else 0 end)/720",
+      "deps": [
+        "pmErabQciLevSum"
+      ],
+      "family": "vector",
+      "direction": "high",
+      "warnValue": null,
+      "critValue": null,
+      "enabled": true,
+      "domain": "load"
+    },
+    {
+      "name": "最大RRC连接用户数",
+      "unit": "个",
+      "expression": "max(pmRrcConnMax)",
+      "deps": [
+        "pmRrcConnMax"
+      ],
+      "family": "plain",
+      "direction": "high",
+      "warnValue": null,
+      "critValue": null,
+      "enabled": true,
+      "domain": "load"
+    },
+    {
+      "name": "最大下行激活用户数",
+      "unit": "个",
+      "expression": "max(pmActiveUeDlMax)",
+      "deps": [
+        "pmActiveUeDlMax"
+      ],
+      "family": "plain",
+      "direction": "high",
+      "warnValue": null,
+      "critValue": null,
+      "enabled": true,
+      "domain": "load"
+    },
+    {
+      "name": "小区退服时长",
+      "unit": "秒",
+      "expression": "sum(pmCellDowntimeMan)+sum(pmCellDowntimeAuto)",
+      "deps": [
+        "pmCellDowntimeMan",
+        "pmCellDowntimeAuto"
+      ],
+      "family": "plain",
+      "direction": "high",
+      "warnValue": null,
+      "critValue": null,
+      "enabled": true,
+      "domain": "load"
+    },
+    {
+      "name": "上行干扰参考值(未标定)",
+      "unit": "dBm(未标定)",
+      "expression": "10*Log10((sum(pmRadioRecInterferencePwrPrb1)+sum(pmRadioRecInterferencePwrPrb2)+sum(pmRadioRecInterferencePwrPrb3)+sum(pmRadioRecInterferencePwrPrb4)+sum(pmRadioRecInterferencePwrPrb5)+sum(pmRadioRecInterferencePwrPrb6)+sum(pmRadioRecInterferencePwrPrb7)+sum(pmRadioRecInterferencePwrPrb8)+sum(pmRadioRecInterferencePwrPrb9)+sum(pmRadioRecInterferencePwrPrb10)+sum(pmRadioRecInterferencePwrPrb11)+sum(pmRadioRecInterferencePwrPrb12)+sum(pmRadioRecInterferencePwrPrb13)+sum(pmRadioRecInterferencePwrPrb14)+sum(pmRadioRecInterferencePwrPrb15)+sum(pmRadioRecInterferencePwrPrb16)+sum(pmRadioRecInterferencePwrPrb17)+sum(pmRadioRecInterferencePwrPrb18)+sum(pmRadioRecInterferencePwrPrb19)+sum(pmRadioRecInterferencePwrPrb20)+sum(pmRadioRecInterferencePwrPrb21)+sum(pmRadioRecInterferencePwrPrb22)+sum(pmRadioRecInterferencePwrPrb23)+sum(pmRadioRecInterferencePwrPrb24)+sum(pmRadioRecInterferencePwrPrb25)+sum(pmRadioRecInterferencePwrPrb26)+sum(pmRadioRecInterferencePwrPrb27)+sum(pmRadioRecInterferencePwrPrb28)+sum(pmRadioRecInterferencePwrPrb29)+sum(pmRadioRecInterferencePwrPrb30)+sum(pmRadioRecInterferencePwrPrb31)+sum(pmRadioRecInterferencePwrPrb32)+sum(pmRadioRecInterferencePwrPrb33)+sum(pmRadioRecInterferencePwrPrb34)+sum(pmRadioRecInterferencePwrPrb35)+sum(pmRadioRecInterferencePwrPrb36)+sum(pmRadioRecInterferencePwrPrb37)+sum(pmRadioRecInterferencePwrPrb38)+sum(pmRadioRecInterferencePwrPrb39)+sum(pmRadioRecInterferencePwrPrb40)+sum(pmRadioRecInterferencePwrPrb41)+sum(pmRadioRecInterferencePwrPrb42)+sum(pmRadioRecInterferencePwrPrb43)+sum(pmRadioRecInterferencePwrPrb44)+sum(pmRadioRecInterferencePwrPrb45)+sum(pmRadioRecInterferencePwrPrb46)+sum(pmRadioRecInterferencePwrPrb47)+sum(pmRadioRecInterferencePwrPrb48)+sum(pmRadioRecInterferencePwrPrb49)+sum(pmRadioRecInterferencePwrPrb50)+sum(pmRadioRecInterferencePwrPrb51)+sum(pmRadioRecInterferencePwrPrb52)+sum(pmRadioRecInterferencePwrPrb53)+sum(pmRadioRecInterferencePwrPrb54)+sum(pmRadioRecInterferencePwrPrb55)+sum(pmRadioRecInterferencePwrPrb56)+sum(pmRadioRecInterferencePwrPrb57)+sum(pmRadioRecInterferencePwrPrb58)+sum(pmRadioRecInterferencePwrPrb59)+sum(pmRadioRecInterferencePwrPrb60)+sum(pmRadioRecInterferencePwrPrb61)+sum(pmRadioRecInterferencePwrPrb62)+sum(pmRadioRecInterferencePwrPrb63)+sum(pmRadioRecInterferencePwrPrb64)+sum(pmRadioRecInterferencePwrPrb65)+sum(pmRadioRecInterferencePwrPrb66)+sum(pmRadioRecInterferencePwrPrb67)+sum(pmRadioRecInterferencePwrPrb68)+sum(pmRadioRecInterferencePwrPrb69)+sum(pmRadioRecInterferencePwrPrb70)+sum(pmRadioRecInterferencePwrPrb71)+sum(pmRadioRecInterferencePwrPrb72)+sum(pmRadioRecInterferencePwrPrb73)+sum(pmRadioRecInterferencePwrPrb74)+sum(pmRadioRecInterferencePwrPrb75)+sum(pmRadioRecInterferencePwrPrb76)+sum(pmRadioRecInterferencePwrPrb77)+sum(pmRadioRecInterferencePwrPrb78)+sum(pmRadioRecInterferencePwrPrb79)+sum(pmRadioRecInterferencePwrPrb80)+sum(pmRadioRecInterferencePwrPrb81)+sum(pmRadioRecInterferencePwrPrb82)+sum(pmRadioRecInterferencePwrPrb83)+sum(pmRadioRecInterferencePwrPrb84)+sum(pmRadioRecInterferencePwrPrb85)+sum(pmRadioRecInterferencePwrPrb86)+sum(pmRadioRecInterferencePwrPrb87)+sum(pmRadioRecInterferencePwrPrb88)+sum(pmRadioRecInterferencePwrPrb89)+sum(pmRadioRecInterferencePwrPrb90)+sum(pmRadioRecInterferencePwrPrb91)+sum(pmRadioRecInterferencePwrPrb92)+sum(pmRadioRecInterferencePwrPrb93)+sum(pmRadioRecInterferencePwrPrb94)+sum(pmRadioRecInterferencePwrPrb95)+sum(pmRadioRecInterferencePwrPrb96)+sum(pmRadioRecInterferencePwrPrb97)+sum(pmRadioRecInterferencePwrPrb98)+sum(pmRadioRecInterferencePwrPrb99)+sum(pmRadioRecInterferencePwrPrb100))/3600/1000*40/100/count(DISTINCT EUtranCellFDD)/count(DISTINCT hour_id))-132.453",
+      "deps": [
+        "pmRadioRecInterferencePwrPrb1",
+        "pmRadioRecInterferencePwrPrb2",
+        "pmRadioRecInterferencePwrPrb3",
+        "pmRadioRecInterferencePwrPrb4",
+        "pmRadioRecInterferencePwrPrb5",
+        "pmRadioRecInterferencePwrPrb6",
+        "pmRadioRecInterferencePwrPrb7",
+        "pmRadioRecInterferencePwrPrb8",
+        "pmRadioRecInterferencePwrPrb9",
+        "pmRadioRecInterferencePwrPrb10",
+        "pmRadioRecInterferencePwrPrb11",
+        "pmRadioRecInterferencePwrPrb12",
+        "pmRadioRecInterferencePwrPrb13",
+        "pmRadioRecInterferencePwrPrb14",
+        "pmRadioRecInterferencePwrPrb15",
+        "pmRadioRecInterferencePwrPrb16",
+        "pmRadioRecInterferencePwrPrb17",
+        "pmRadioRecInterferencePwrPrb18",
+        "pmRadioRecInterferencePwrPrb19",
+        "pmRadioRecInterferencePwrPrb20",
+        "pmRadioRecInterferencePwrPrb21",
+        "pmRadioRecInterferencePwrPrb22",
+        "pmRadioRecInterferencePwrPrb23",
+        "pmRadioRecInterferencePwrPrb24",
+        "pmRadioRecInterferencePwrPrb25",
+        "pmRadioRecInterferencePwrPrb26",
+        "pmRadioRecInterferencePwrPrb27",
+        "pmRadioRecInterferencePwrPrb28",
+        "pmRadioRecInterferencePwrPrb29",
+        "pmRadioRecInterferencePwrPrb30",
+        "pmRadioRecInterferencePwrPrb31",
+        "pmRadioRecInterferencePwrPrb32",
+        "pmRadioRecInterferencePwrPrb33",
+        "pmRadioRecInterferencePwrPrb34",
+        "pmRadioRecInterferencePwrPrb35",
+        "pmRadioRecInterferencePwrPrb36",
+        "pmRadioRecInterferencePwrPrb37",
+        "pmRadioRecInterferencePwrPrb38",
+        "pmRadioRecInterferencePwrPrb39",
+        "pmRadioRecInterferencePwrPrb40",
+        "pmRadioRecInterferencePwrPrb41",
+        "pmRadioRecInterferencePwrPrb42",
+        "pmRadioRecInterferencePwrPrb43",
+        "pmRadioRecInterferencePwrPrb44",
+        "pmRadioRecInterferencePwrPrb45",
+        "pmRadioRecInterferencePwrPrb46",
+        "pmRadioRecInterferencePwrPrb47",
+        "pmRadioRecInterferencePwrPrb48",
+        "pmRadioRecInterferencePwrPrb49",
+        "pmRadioRecInterferencePwrPrb50",
+        "pmRadioRecInterferencePwrPrb51",
+        "pmRadioRecInterferencePwrPrb52",
+        "pmRadioRecInterferencePwrPrb53",
+        "pmRadioRecInterferencePwrPrb54",
+        "pmRadioRecInterferencePwrPrb55",
+        "pmRadioRecInterferencePwrPrb56",
+        "pmRadioRecInterferencePwrPrb57",
+        "pmRadioRecInterferencePwrPrb58",
+        "pmRadioRecInterferencePwrPrb59",
+        "pmRadioRecInterferencePwrPrb60",
+        "pmRadioRecInterferencePwrPrb61",
+        "pmRadioRecInterferencePwrPrb62",
+        "pmRadioRecInterferencePwrPrb63",
+        "pmRadioRecInterferencePwrPrb64",
+        "pmRadioRecInterferencePwrPrb65",
+        "pmRadioRecInterferencePwrPrb66",
+        "pmRadioRecInterferencePwrPrb67",
+        "pmRadioRecInterferencePwrPrb68",
+        "pmRadioRecInterferencePwrPrb69",
+        "pmRadioRecInterferencePwrPrb70",
+        "pmRadioRecInterferencePwrPrb71",
+        "pmRadioRecInterferencePwrPrb72",
+        "pmRadioRecInterferencePwrPrb73",
+        "pmRadioRecInterferencePwrPrb74",
+        "pmRadioRecInterferencePwrPrb75",
+        "pmRadioRecInterferencePwrPrb76",
+        "pmRadioRecInterferencePwrPrb77",
+        "pmRadioRecInterferencePwrPrb78",
+        "pmRadioRecInterferencePwrPrb79",
+        "pmRadioRecInterferencePwrPrb80",
+        "pmRadioRecInterferencePwrPrb81",
+        "pmRadioRecInterferencePwrPrb82",
+        "pmRadioRecInterferencePwrPrb83",
+        "pmRadioRecInterferencePwrPrb84",
+        "pmRadioRecInterferencePwrPrb85",
+        "pmRadioRecInterferencePwrPrb86",
+        "pmRadioRecInterferencePwrPrb87",
+        "pmRadioRecInterferencePwrPrb88",
+        "pmRadioRecInterferencePwrPrb89",
+        "pmRadioRecInterferencePwrPrb90",
+        "pmRadioRecInterferencePwrPrb91",
+        "pmRadioRecInterferencePwrPrb92",
+        "pmRadioRecInterferencePwrPrb93",
+        "pmRadioRecInterferencePwrPrb94",
+        "pmRadioRecInterferencePwrPrb95",
+        "pmRadioRecInterferencePwrPrb96",
+        "pmRadioRecInterferencePwrPrb97",
+        "pmRadioRecInterferencePwrPrb98",
+        "pmRadioRecInterferencePwrPrb99",
+        "pmRadioRecInterferencePwrPrb100"
+      ],
+      "family": "plain",
+      "direction": "high",
+      "warnValue": null,
+      "critValue": null,
+      "enabled": true,
+      "domain": "interference"
+    }
+  ]
+}

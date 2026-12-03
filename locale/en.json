@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "KPI Query",
+    "description": "Ericsson LTE radio KPI query platform: manage counters and KPI formulas, aggregate by city / eNodeB / cell over day / hour / 15-minute grains, export CSV or XLSX, and analyse access, drop, call, handover, load and interference exceptions."
+  }
+}

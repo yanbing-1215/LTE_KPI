@@ -1,0 +1,27 @@
+- insert:
+    - id: dsh-kpi-query
+      name: '@local/dsh-kpi-query'
+      config:
+        # 默认 ODBC 数据源名称；界面里可临时改成别的已配置 DSN。
+        dsn: LTE_ENM
+        # 数据库登录用户（留空则只用 DSN 里已保存的口令）。
+        user: dcbo
+        # 单页返回行数（1 - 5000）。
+        pageSize: 500
+        # 单次查询超时（毫秒，1000 - 900000）。
+        timeoutMs: 300000
+        # auto：先试 64 位 PowerShell，遇到体系结构不匹配自动回退 32 位；也可固定 x86 / x64。
+        bitness: auto
+        # 元数据库目录；留空表示 %USERPROFILE%\.dsh\kpi-query。
+        dataDir: ''
+        # 分组数预算：小区数 × 时间桶数超过此值时前端拦截（1000 - 1000000）。
+        maxGroups: 200000
+        # ---- SQL 页签（自由 SQL 控制台）----
+        # 单次最多返回行数（1 - 20000）；前端可临时调小，但不能超过这个上限。
+        sqlMaxRows: 1000
+        # 单条 SQL 的超时（毫秒，5000 - 900000）。
+        sqlTimeoutMs: 120000
+        # 是否允许写语句（insert / update / delete / ddl）。默认只读。
+        sqlAllowWrite: false
+        # 单条 SQL 的字节上限（1024 - 4194304）。
+        sqlMaxBytes: 262144

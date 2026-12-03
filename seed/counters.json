@@ -1,0 +1,7666 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-24T16:55:52+08:00",
+  "counters": [
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmActiveDrbDlSum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmActiveDrbUlSum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmActiveUeDlMax", "agg": "max",
+      "cnLabel": "",
+      "dataType": "numeric(18,8)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmActiveUeDlSum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmActiveUeDrbSamp",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmActiveUeUlMax", "agg": "max",
+      "cnLabel": "",
+      "dataType": "numeric(18,8)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmActiveUeUlSum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmAnrNeighbrelAdd",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmAnrNeighbrelRem",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmBadCovEvalReport",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmBadCovSearchEvalReport",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmBestCellEvalReport",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCaCapableDlSamp",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCaConfiguredDlSamp",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCaConfiguredMeasAtt",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCaConfiguredMeasSucc",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCaConfiguredNoMeasAtt",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCaConfiguredNoMeasSucc",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCaConfiguredSamp",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCaDeconfigured",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCaDeconfiguredLostCoverage",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCaDeconfiguredSamp",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCaDeconfiguredSCellChange",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCellAdmControlPdcchRej",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCellAdmControlPdcchRejMeas",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCellDownLockAuto",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCellDownLockMan",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCellDowntimeAuto",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCellDowntimeMan",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCellDownUnlockMan",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCellHoExeAttLteInterF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCellHoExeAttLteInterFMbms",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCellHoExeAttLteIntraF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCellHoExeAttLteIntraFTuneOut",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCellHoExeSuccLteInterF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCellHoExeSuccLteInterFMbms",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCellHoExeSuccLteIntraF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCellHoExeSuccLteIntraFTuneOut",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCellHoPrepAttLteInterF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCellHoPrepAttLteInterFMbms",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCellHoPrepAttLteIntraF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCellHoPrepSuccLteInterF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCellHoPrepSuccLteInterFMbms",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCellHoPrepSuccLteIntraF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmContDl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmContDlCapLic",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmContDlHw",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmContDlPdcch",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmContUl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmContUlCapLic",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmContUlHw",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmContUlPdcch",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmCriticalBorderEvalReport",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmDlAssigsTrans",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmDlAssigsTransPCell",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmDlAssigsTransSCell",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmDlAssigsTransVolte",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmDlAssigsWithDetectedHarqAck",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmDlAssigsWithDetectedHarqAckPCell",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmDlAssigsWithDetectedHarqAckSCell",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmDlAssigsWithDetectedHarqAckVolte",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmDlAssigsWithUnknownReception",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmDlAssigsWithUnknownReceptionPCell",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmDlAssigsWithUnknownReceptionSCell",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmDlAssigsWithUnknownReceptionVolte",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmDrxSleepTime",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmDrxTotalTime",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionAttArp0",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionAttArp1",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionAttArp10",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionAttArp11",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionAttArp12",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionAttArp13",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionAttArp14",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionAttArp15",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionAttArp2",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionAttArp3",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionAttArp4",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionAttArp5",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionAttArp6",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionAttArp7",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionAttArp8",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionAttArp9",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionSuccArp0",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionSuccArp1",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionSuccArp10",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionSuccArp11",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionSuccArp12",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionSuccArp13",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionSuccArp14",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionSuccArp15",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionSuccArp2",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionSuccArp3",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionSuccArp4",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionSuccArp5",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionSuccArp6",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionSuccArp7",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionSuccArp8",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabAdmissionSuccArp9",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabEstabAttAdded",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabEstabAttAddedPa",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabEstabAttGbr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabEstabAttInit",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabEstabAttInitPa",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabEstabFailAddedLic",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabEstabFailGbrDlCell",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabEstabFailGbrDlEnb",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabEstabFailGbrUlCell",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabEstabFailGbrUlEnb",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabEstabFailInitLic",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabEstabSuccAdded",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabEstabSuccAddedPa",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabEstabSuccGbr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabEstabSuccInit",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabEstabSuccInitPa",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabLevSamp",
+      "cnLabel": "",
+      "dataType": "numeric(18,8)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabLevSum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabMax", "agg": "max",
+      "cnLabel": "",
+      "dataType": "numeric(18,8)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabModFailLic",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelAbnormalEnb",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelAbnormalEnbAct",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelAbnormalEnbActCdt",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelAbnormalEnbActCdtAuto",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelAbnormalEnbActCdtAutoPnr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelAbnormalEnbActHo",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelAbnormalEnbActHpr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelAbnormalEnbActPe",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelAbnormalEnbActTnFail",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelAbnormalEnbActUeLost",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelAbnormalEnbCdt",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelAbnormalEnbCdtAuto",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelAbnormalEnbCdtAutoPnr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelAbnormalEnbHo",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelAbnormalEnbHpr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelAbnormalEnbLic",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelAbnormalEnbPe",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelAbnormalEnbTnFail",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelAbnormalEnbUeLost",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelAbnormalMme",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelAbnormalMmeAct",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelMme",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelMmeAct",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelMmeActEutra",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelMmeActHo",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelMmeActUnspecified",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelMmeActUserInactivity",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelMmeHo",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelNormalEnb",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelNormalEnbAct",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelNormalEnbUserInactivity",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmErabRelNormalMme",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmHoPrepRejInBearerAdmissionRej",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmHoPrepRejInDlOnlyCell",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmHoPrepRejInHighLoad",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmHoPrepRejInHighLoadLong",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmHoPrepRejInLicConnUsers",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmHoPrepRejInLicMob",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmHoPrepRejInLicMultiErab",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmHoPrepRejInLicRlcUm",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmHoPrepRejInMISigQCong",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmHoPrepRejInOffloadAdmission",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmHoPrepRejInOverload",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmHoPrepRejInSl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmLbSubRatioSamp",
+      "cnLabel": "",
+      "dataType": "numeric(18,8)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmLbSubRatioSum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMacDelayTimeDl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMacHarqDlAck",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMacHarqDlAck16qam",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMacHarqDlAck64qam",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMacHarqDlAckQpsk",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMacHarqDlDtx",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMacHarqDlDtx16qam",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMacHarqDlDtx64qam",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMacHarqDlDtxQpsk",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMacHarqDlNack",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMacHarqDlNack16qam",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMacHarqDlNack64qam",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMacHarqDlNackQpsk",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMacHarqUlAck",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMacHarqUlDtx",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMacHarqUlDtx16qam",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMacHarqUlDtxQpsk",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMacHarqUlFail16qam",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMacHarqUlFailQpsk",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMacHarqUlNack",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMacHarqUlSucc16qam",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMacHarqUlSuccQpsk",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMacVolDl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMacVolUl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmMeasMissingNeighRel",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmOocNewDataUlGrants",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmOocStateEntries",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmOocStateExits",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmOocStateExitsUeRel",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPagDiscarded",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPagReceived",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcchCceActivity",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcchMaxCceAvail",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcchResyncAtt",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcchResyncSucc",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcchTxAggressive",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcchTxConservative",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpBitrateDlDrbMax", "agg": "max",
+      "cnLabel": "",
+      "dataType": "numeric(18,8)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpBitrateDlDrbMin", "agg": "min",
+      "cnLabel": "",
+      "dataType": "numeric(18,8)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpBitrateUlDrbMax", "agg": "max",
+      "cnLabel": "",
+      "dataType": "numeric(18,8)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpBitrateUlDrbMin", "agg": "min",
+      "cnLabel": "",
+      "dataType": "numeric(18,8)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpDelayTimeDl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpLatPktTransDl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpLatPktTransDlDrxNoSync",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpLatPktTransDlDrxSync",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpLatPktTransDlNoDrxSync",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpLatTimeDl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpLatTimeDlDrxNoSync",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpLatTimeDlDrxSync",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpLatTimeDlNoDrxSync",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpPktDiscDlAqm",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpPktDiscDlHo",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpPktDiscDlPelr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpPktDiscDlPelrUu",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpPktFwdDl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpPktLostUl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpPktPdbUlOkVoip",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpPktReceivedDl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpPktReceivedUl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpPktTransDl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpVolDlDrb",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpVolDlDrbLastTTI",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpVolDlDrbTrans",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpVolDlDrbTransPlmn0",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpVolDlDrbTransPlmn1",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpVolDlDrbTransPlmn2",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpVolDlDrbTransPlmn3",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpVolDlDrbTransPlmn4",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpVolDlDrbTransPlmn5",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpVolDlDrbTransPlmn6",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpVolDlDrbTransUm",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpVolDlSrb",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpVolDlSrbTrans",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpVolUlDrb",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpVolUlDrbLastTTI",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpVolUlDrbPlmn0",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpVolUlDrbPlmn1",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpVolUlDrbPlmn2",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpVolUlDrbPlmn3",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpVolUlDrbPlmn4",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpVolUlDrbPlmn5",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpVolUlDrbPlmn6",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPdcpVolUlSrb",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPrbAvailDl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPrbAvailDlMbms",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPrbAvailUl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPrbUsedDl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPrbUsedDlAilgHighPrio",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPrbUsedDlAilgTot",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPrbUsedDlBcch",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPrbUsedDlCcch",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPrbUsedDlDtch",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPrbUsedDlFirstTrans",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPrbUsedDlMbms",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPrbUsedDlPcch",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPrbUsedDlReTrans",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPrbUsedDlSrb",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPrbUsedDlSrbFirstTrans",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPrbUsedUl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPrbUsedUlAilgTot",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPrbUsedUlCcch",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPrbUsedUlDtch",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPrbUsedUlSrb",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPucchFailSr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPucchSr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPucchSrCqiResAllocAtt",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPucchSrCqiResCongCqi",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPucchSrCqiResCongSr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmPucchSrMax", "agg": "max",
+      "cnLabel": "",
+      "dataType": "numeric(18,8)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRaAllocCfra",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRaAttCbra",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRaAttCfra",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRachNumContentionReport",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb1",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb10",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb100",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb11",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb12",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb13",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb14",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb15",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb16",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb17",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb18",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb19",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb2",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb20",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb21",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb22",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb23",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb24",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb25",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb26",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb27",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb28",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb29",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb3",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb30",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb31",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb32",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb33",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb34",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb35",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb36",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb37",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb38",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb39",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb4",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb40",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb41",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb42",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb43",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb44",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb45",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb46",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb47",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb48",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb49",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb5",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb50",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb51",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb52",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb53",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb54",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb55",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb56",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb57",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb58",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb59",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb6",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb60",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb61",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb62",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb63",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb64",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb65",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb66",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb67",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb68",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb69",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb7",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb70",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb71",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb72",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb73",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb74",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb75",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb76",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb77",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb78",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb79",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb8",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb80",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb81",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb82",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb83",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb84",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb85",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb86",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb87",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb88",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb89",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb9",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb90",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb91",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb92",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb93",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb94",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb95",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb96",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb97",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb98",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioRecInterferencePwrPrb99",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioTbsPwrRestricted",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioTbsPwrUnrestricted",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioThpResDl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioThpResDlSelTbs",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioThpResUl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioThpResUlSelTbs",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioThpVolDl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioThpVolDlSCell",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioThpVolDlSelTbs",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioThpVolUl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioThpVolUlSelTbs",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqi2Subband0Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqi2Subband10Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqi2Subband11Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqi2Subband12Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqi2Subband1Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqi2Subband2Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqi2Subband3Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqi2Subband4Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqi2Subband5Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqi2Subband6Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqi2Subband7Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqi2Subband8Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqi2Subband9Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqi2SubbandSamp",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqiSubband0Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqiSubband10Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqiSubband11Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqiSubband12Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqiSubband1Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqiSubband2Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqiSubband3Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqiSubband4Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqiSubband5Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqiSubband6Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqiSubband7Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqiSubband8Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqiSubband9Sum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRadioUeRepCqiSubbandSamp",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRaFailCbraMsg2Disc",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRaFailCfraMsg2Disc",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRaSuccCbra",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRaSuccCfra",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRaSuccSrInSync",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRaSuccSrOutOfSync",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRateShapeTimeUl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRaUnassignedCfraFalse",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRaUnassignedCfraSum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRlcArqDlAck",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRlcArqDlNack",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRlcArqUlAck",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRlcArqUlNack",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRlcArqVolDlReTrans",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRlcArqVolUlNack",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRlcArqVolUlReceived",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRlcDelayPktTransDl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRlcDelayTimeDl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRlcVolDl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRlcVolUl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRohcEstabFailCid",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRohcEstabFailLic",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRohcEstabFailUeCap",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabAtt",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabAttDta",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabAttEm",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabAttHpa",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabAttMod",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabAttMos",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabAttMta",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabAttReatt",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabAttReattDta",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabAttReattEm",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabAttReattHpa",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabAttReattMod",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabAttReattMos",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabAttReattMta",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabFailBearerAdmissionRej",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabFailHighLoad",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabFailHighLoadLong",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabFailLic",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabFailMISigQCong",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabFailOverload",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabSucc",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabSuccDta",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabSuccEm",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabSuccGummeiNative",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabSuccHpa",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabSuccMod",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabSuccMos",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnEstabSuccMta",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnLevSamp",
+      "cnLabel": "",
+      "dataType": "numeric(18,8)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnLevSum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnLevSumUlOutOfSync",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnMax", "agg": "max",
+      "cnLabel": "",
+      "dataType": "numeric(18,8)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnReconfAttNoMob",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnReconfSuccNoMob",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnReestAtt",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnReestAttHo",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnReestFailLicMtReest",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnReestFailMISigQCong",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnReestSucc",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnReestSuccHo",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnRelAbnormalEnb",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnRelAbnormalEnbAct",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnRelAbnormalEnbActTnFail",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnRelNormalEnb",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnRelNormalMme",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnTuneOutLevSamp",
+      "cnLabel": "",
+      "dataType": "numeric(18,8)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmRrcConnTuneOutLevSum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmS1SigConnEstabAtt",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmS1SigConnEstabAttDta",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmS1SigConnEstabAttEm",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmS1SigConnEstabAttHpa",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmS1SigConnEstabAttMod",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmS1SigConnEstabAttMos",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmS1SigConnEstabAttMta",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmS1SigConnEstabSucc",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmS1SigConnEstabSuccDta",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmS1SigConnEstabSuccEm",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmS1SigConnEstabSuccHpa",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmS1SigConnEstabSuccMod",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmS1SigConnEstabSuccMos",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmS1SigConnEstabSuccMta",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmSchedActivityCellDl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmSchedActivityCellUl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmSchedActivityUeDl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmSchedActivityUeUl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmSchedRestrictUeCatDl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmSchedRestrictUeCatUl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmServiceTimeDrb",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmServiceTimeUe",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmSessionTimeDrb",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmSessionTimeUe",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmTtiBundlingUeMax", "agg": "max",
+      "cnLabel": "",
+      "dataType": "numeric(18,8)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmTtiBundlingUeSamp",
+      "cnLabel": "",
+      "dataType": "numeric(18,8)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmTtiBundlingUeSum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtEstabAtt",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtEstabSucc",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelAbnormalEnb",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelAbnormalEnbAct",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelAbnormalEnbActCdt",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelAbnormalEnbActCdtAuto",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelAbnormalEnbActCdtAutoPnr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelAbnormalEnbActHo",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelAbnormalEnbActPe",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelAbnormalEnbActTnFail",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelAbnormalEnbActUeLost",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelAbnormalEnbCdt",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelAbnormalEnbCdtAuto",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelAbnormalEnbCdtAutoPnr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelAbnormalEnbHo",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelAbnormalEnbLic",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelAbnormalEnbPe",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelAbnormalEnbTuneOut",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelAbnormalEnbUeLost",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelAbnormalMme",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelAbnormalMmeAct",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelCsfbCdma1xRtt",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelCsfbCdma1xRttEm",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelCsfbGsm",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelCsfbGsmEm",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelCsfbHoPrepFail1xRtt",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelCsfbHoPrepFail1xRttEm",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelCsfbLimitedDualRadioUeCdma",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelCsfbMeasTO1xRtt",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelCsfbMeasTO1xRttEm",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelCsfbTdScdma",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelCsfbTdScdmaEm",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelCsfbWcdma",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelCsfbWcdmaEm",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelMme",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelMmeAct",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelMmeActHo",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelMmeHo",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelNormalEnb",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelNormalEnbAct",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelNormalEnbTuneOut",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelSCCdma",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelSCEUtra",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelSCGsm",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelSCTdScdma",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeCtxtRelSCWcdma",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeThpTimeDl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeThpTimeUl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeThpTimeUlRs",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUeThpVolUl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUlGrantsTrans",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUlGrantsTransPCell",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUlGrantsTransVolte",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUlGrantsWithDetectedPusch",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUlGrantsWithDetectedPuschPCell",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmUlGrantsWithDetectedPuschVolte",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmVoipQualityRbUlLowSampl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmVoipQualityRbUlNok",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmVoipQualityRbUlOk",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmVoipQualityUeUlLowSampl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmVoipQualityUeUlNok",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmVoipQualityUeUlOk",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary1",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary10",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary11",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary12",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary13",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary14",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary15",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary19",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary2",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary20",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary21",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary22",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary23",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary24",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary25",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary26",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary27",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary28",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary29",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary3",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary30",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary31",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary32",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary33",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary4",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary5",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary57",
+      "cnLabel": "",
+      "dataType": "numeric(18,8)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary6",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary60",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary61",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary62",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary63",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary64",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary65",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary66",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary67",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary68",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary69",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary7",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary70",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary71",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary8",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_plain",
+      "name": "pmZtemporary9",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "plain",
+      "isVector": false,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmActiveDrbDlSumQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmActiveUeDlSectorCarrierDistr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmActiveUeDlSumQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmActiveUeUlSectorCarrierDistr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmActiveUeUlSumLcg",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmCaActivatedDlSum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmCaCapableDlSum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmCaConfiguredDlSum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmCaScheduledDlSum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmCompUlDeltaSinrPuschDistr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmDrbThpTimeDlQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmDrxSleepTimeAvailDataDlCfgIdx",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmDrxSleepTimeCfgIdx",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmDrxTotalTimeCfgIdx",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabEstabAttAddedArp",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabEstabAttAddedQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabEstabAttInitArp",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabEstabAttInitQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabEstabSuccAddedArp",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabEstabSuccAddedQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabEstabSuccInitArp",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabEstabSuccInitQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabLevRopStartQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabModAttQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabModSuccQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabQciLevSum",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabQciMax",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabRelAbnormalEnbActArp",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabRelAbnormalEnbActQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabRelAbnormalEnbArp",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabRelAbnormalEnbQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabRelAbnormalMmeActArp",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabRelAbnormalMmeActQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabRelAbnormalMmeQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabRelMmeActQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabRelMmeArp",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabRelMmeQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabRelNormalEnbActArp",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabRelNormalEnbActQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabRelNormalEnbArp",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabRelNormalEnbQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmErabRelNormalEnbUserInactivityQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmHoExeAttQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmHoExeOutAttQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmHoExeOutSuccQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmHoExeSuccQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmLcgThpTimeUlLcg",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmLcgThpVolUlLcg",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcchCceAggregationDistr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcchCceRequestedDistr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcchCceUsedDlQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcchCceUsedUlQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcchCceUtil",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcchCfiUtil",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcchResUtil",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcchSym0PwrUtil",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcchSym1PwrUtil",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcchSym2PwrUtil",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcchSym3PwrUtil",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcpLatPktTransDlQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcpLatTimeDlQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcpPktDiscDlAqmQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcpPktDiscDlHoQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcpPktDiscDlPelrQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcpPktDiscDlPelrUuQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcpPktLostUlQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcpPktReceivedDlQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcpPktReceivedUlQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcpPktTransDlQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcpVolDlCmpHdrQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcpVolDlDrbLastTTIQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcpVolDlDrbQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcpVolDlDrbTransQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcpVolDlHdrQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcpVolUlCmpHdrQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcpVolUlDrbQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPdcpVolUlHdrQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPrbUsedDlDtchFirstTransQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPrbUsedUlDtchQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPrbUtilDl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmPrbUtilUl",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmRachPreambleDist",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmRadioRecInterferencePwr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmRadioRecInterferencePwrPrb",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmRadioRecInterferencePwrPucch",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmRadioTxRankDistr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmRadioUeOutLoopAdjDistr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmRadioUeRepCqiDistr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmRadioUeRepCqiDistr2",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmRadioUeRepRankDistr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmRaSuccTa",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmRlcDelayPktTransDlQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmRlcDelayTimeDlQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmServiceTimeDrbQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmSessionTimeDrbQci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmSinrPucchDistr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmSinrPuschDistr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmUeCategoryDistr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmUeCtxtTa",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmUeThpDlDistr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmUeThpUlDistr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmUlPathlossDistr",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmZtemporary16Qci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmZtemporary17Qci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmZtemporary18Qci",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmZtemporary58",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_vector",
+      "name": "pmZtemporary59",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "vector",
+      "isVector": true,
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoExeAttLteInterF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoExeAttLteInterFLb",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoExeAttLteInterFMbms",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoExeAttLteIntraF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoExeAttLteIntraFTuneOut",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoExeSuccLteInterF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoExeSuccLteInterFLb",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoExeSuccLteInterFMbms",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoExeSuccLteIntraF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoExeSuccLteIntraFTuneOut",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoOscInterF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoOscIntraF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoPrepAttLteInterF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoPrepAttLteInterFLb",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoPrepAttLteInterFMbms",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoPrepAttLteIntraF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoPrepSuccLteInterF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoPrepSuccLteInterFLb",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoPrepSuccLteInterFMbms",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoPrepSuccLteIntraF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoPrepTNotAllowedLteInterF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoPrepTNotAllowedLteIntraF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoTooEarlyHoInterF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoTooEarlyHoIntraF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoTooLateHoInterF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoTooLateHoIntraF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoWrongCellInterF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoWrongCellIntraF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoWrongCellReestInterF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmHoWrongCellReestIntraF",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmLbQualifiedUe",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmZtemporary36",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmZtemporary72",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmZtemporary73",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmZtemporary74",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmZtemporary75",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmZtemporary76",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmZtemporary77",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmZtemporary78",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    },
+    {
+      "tableKey": "fdd_relation",
+      "name": "pmZtemporary79",
+      "cnLabel": "",
+      "dataType": "numeric(18)",
+      "family": "relation",
+      "isVector": false,
+      "enabled": false,
+      "note": ""
+    }
+  ]
+}

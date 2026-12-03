@@ -1,0 +1,200 @@
+# KPI 查询（dsh-kpi-query）
+
+爱立信 LTE 无线网络 KPI 查询平台，作为 DeepSeek Harness 插件运行。数据源为本地 ODBC DSN（默认 `LTE_ENM`），后端是 SAP IQ。
+
+## 功能
+
+| 页签 | 作用 |
+| --- | --- |
+| 查询 | 按 城市 / 子网 / 小区 / 频段 过滤，按 地市 / 基站 / 小区 聚合，时间维度可选 天 / 多小时汇总 / 小时 / 15 分钟汇总 / 15 分钟，小时与 15 分钟可多选；结果服务端分页，可导出 CSV / XLSX |
+| 模板 | 分组 → 模板 两级树；保存当前查询为模板、导入导出模板 JSON |
+| 指标 | KPI 定义管理：名称、单位、表达式、业务域、方向、预警/严重阈值；表达式实时校验 |
+| 计数器 | 计数器字典：767 个默认计数器，可搜索、启用/停用、新增、Excel 导入导出、扫描数据库列生成候选 |
+| 分析 | 环比 / 同比异常分析，六类业务域（接入/掉线/掉话/切换/负荷/干扰）按列过滤，输出异常清单和汇总 |
+| SQL | 自由 SQL 控制台：选 DSN、测试连接、执行单条只读语句、结果表格带行号、导出 CSV / JSON、复制为制表符表格；执行中可「停止」真杀数据库会话 |
+
+## 设计要点
+
+**跨族查询。** 数据库里三张表的计数器集合互不重叠：`DC_E_ERBS_EUTRANCELLFDD` 有 1306 个 pm 列，`DC_E_ERBS_EUTRANCELLFDD_V` 有 452 个（向量型，靠 `DCVECTOR_INDEX` 区分 QCI/桶），`DC_E_ERBS_EUTRANCELLRELATION` 是邻区级。同一个模板里混选不同族的指标是常态，所以查询生成器按族拆成 2–3 个子查询，再用 `FULL OUTER JOIN` 在（时间键, `EUtranCellFDD`）上对齐；只涉及一个族时退化成单表查询。
+
+**只下推求和/取极值，不把表达式下推。** KPI 表达式在内存里逐行求值，SQL 只负责把依赖计数器按分组聚合。把 `succ/att` 下推到 SQL 会得到「各小区比值的平均值」，换维度后无法再聚合，这是刻意的取舍。
+
+**聚合函数跟着计数器走。** 并非所有计数器都能相加。Counter.xlsx 的 `Time Aggregation` 列给出权威答案：757 个 SUM、8 个 MAX（`pmRrcConnMax`、`pmActiveUeDlMax`、`pmActiveUeUlMax`、`pmErabMax`、`pmPucchSrMax`、`pmTtiBundlingUeMax`、`pmPdcpBitrateDlDrbMax`、`pmPdcpBitrateUlDrbMax`）、2 个 MIN（`pmPdcpBitrateDlDrbMin`、`pmPdcpBitrateUlDrbMin`）。名字不能拿来判断——`pmPdcchMaxCceAvail` 名字带 Max 却是 SUM。实测印证：一天无锡，`max(DAY.pmRrcConnMax)` 与 `max(RAW.pmRrcConnMax)` 逐小区完全相等（17252/17252），与 `sum(RAW)` 相等的只有 406 个；而 `pmPdcchMaxCceAvail` 反向，`sum(RAW)` 全等 17296 个。所以计数器字典带一个 `agg` 字段，SQL 生成、分析页的窗口汇总都按它选 `sum`/`max`/`min`。向量型计数器取 MAX/MIN 时写成 `max(case when DCVECTOR_INDEX = n then col end)`，不能带 `else 0`，否则 MAX 恒为 0。城市级一日无锡 `sum(pmRrcConnMax)` = 558,928（把 1.7 万个小区峰值相加），`max(...)` = 355（真实全网峰值）。
+
+**`ROWSTATUS` 过滤。** 事实表把每次装载的批次都留着，用 `ROWSTATUS` 区分。不加 `ROWSTATUS in ('LOADED','AGGREGATED')` 会把重载批次重复计算：一天无锡 RRC 请求数 `LOADED` 692,421,614、`DUPLICATE` 18,256,944，不加过滤得 710,683,684，天/小时/15 分钟三个粒度就对不上。`_DAY` 表本身已按正确函数预聚合（全部是 `AGGREGATED`）。
+
+**表达式引擎（SQL 风格）。** 手写词法 + 递归下降解析器，不使用 `eval` / `new Function`。公式按网管口径的 SQL 写法直接粘贴即可：
+
+- 运算符：`+ - * / %`、括号、比较（`= <> != < <= > >=`）、`AND / OR / NOT`、`CASE WHEN … THEN … ELSE … END`；
+- 函数：`SUM / AVG / COUNT / MIN / MAX / ROUND / ABS / CEIL / FLOOR / SQRT / POWER / LEAST / GREATEST / COALESCE / NULLIF / IFNULL / MOD / TRUNC / SIGN / EXP / LN / LOG10 / PI`；
+- `COUNT(*)`、`SUM(DISTINCT x)` 这类写法也能解析（`DISTINCT` 解析后忽略）。
+
+求值语义与 SQL 对齐：除零返回 null，任一依赖为 null 则整体为 null——不会静默变成 0。
+
+**表达式里的 `sum()/max()/min()` 会决定 SQL 聚合。** 同一个表达式既是计算口径也是聚合声明：`max(pmRrcConnMax)` 让 SQL 生成 `max(col)`，`sum(pmRrcConnEstabAtt)` 生成 `sum(col)`。字典里的 `agg` 是默认值，表达式显式写的优先；两者不一致时 `/kpi/validate` 会返回一条提示（例如「`pmRrcConnMax` 在库内的聚合方式是 MAX，表达式写的是 SUM，已按表达式执行」），不会静默改数。已被 `sum()` 包裹的计数器、以及 `sum(case when DCVECTOR_INDEX = 1 then … else 0 end)` 这种整块形状，都会被正确识别，不会二次包裹。
+
+**存量库自动升级表达式。** 首版保存的是裸表达式（`pmRrcConnEstabSucc/pmRrcConnEstabAtt`），`lib/upgrade.js` 在每次打开元数据库时把它们改写成 SQL 风格（按字典 `agg` 决定包 `sum` 还是 `max/min`，`case … end` 整块包一次）。用 `setting` 里的 `exprStyle` 标记，只跑一次；改写结果先重新解析，解析不过就保持原样，因此不会破坏任何手工公式。
+
+
+**时间维度与表的选择。** 天 → `_DAY` / `_V_DAY`；多小时汇总、小时、15 分钟汇总、15 分钟 → `_RAW` / `_V_RAW`。时间键（也就是 `GROUP BY`）分别是 `DATE_ID`、`DATE_ID`、`DATE_ID + HOUR_ID`、`DATE_ID + HOUR_ID`、`DATE_ID + HOUR_ID + MIN_ID`。
+
+**两个汇聚粒度。** 「多小时汇总」的数据取自 `_RAW`（每 15 分钟一行），但只用 `DATE_ID` 分组，于是所选小时被合并成每天一行——它就是把勾选的那几个小时加起来。「15分钟汇总」同理，用 `DATE_ID + HOUR_ID` 分组，把所选 15 分钟合并成每小时一行。两者都用所选时段做 `WHERE`，所以既可以只汇总高峰时段，也可以把 24 个小时全选当作「天」的明细口径。等价性实测：无锡 2026-11-20 `hour-8`=31,828,066 + `hour-9`=30,065,548 + `hour-20`=30,833,227 = 92,726,841 = 「多小时汇总」同值；24 小时全选得到 692,421,614，与天粒度总数完全相等；`quarter-7-0`=7,138,993 + `quarter-7-15`=7,241,212 = 14,380,205 = 「15分钟汇总」同值。MAX 型计数器不会被相加（`pmRrcConnMax` 在多小时汇总=303、24 小时汇总=355，都是峰值量级）。
+
+**小时与 15 分钟都是多选。** 服务端把 `hours`/`quarters` 去重并升序，`hours` 只接受 0–23、`quarters` 只接受 `0/15/30/45`；空数组表示「全部」。半小时过滤只对 15 分钟维度生效（否则报「时间维度为「天」时不能按小时过滤，请改用小时维度或多小时汇总」）。
+
+**小区与统计维度不再互斥。** 小区列表只是 `WHERE` 谓词，`GROUP BY` 仍按所选维度走。所以指定两个小区后照样可以按地市聚合（结果就是这两个小区在该地市的合计），也可以按基站聚合。实测：`WXEAFL335872_011` + `WXEAFL335872_012` 三天逐小区合计 768,603，等于按地市聚合的三天总和。
+
+**小区可以批量粘贴。** 小区选择框支持粘贴逗号分隔的清单（半角/全角逗号、分号、顿号、空格、换行都算分隔符），浏览器端立刻去重并截断到 2000 个，不必逐个点选。
+
+**城市。** 数据库字符集是 `iso_1`，没有任何中文字段，也没有城市维表。城市由 `substr(ERBS, 1, 2)` 得出（`WX` 无锡、`CZ` 常州、`YZ` 扬州）。区县不在范围内。
+
+**分页。** IQ 不支持 `OFFSET`，用 `TOP n START AT m`；排序键包含时间键以保证翻页稳定（否则同分组的并列行会在两页之间重复/丢失）。总数用独立的 `count(*)` 包一层。
+
+**32 位 ODBC。** 机器上只有 32 位 IQ 驱动，64 位 PowerShell 会报 `IM014 体系结构不匹配`。`lib/odbc.js` 按 DSN 记住可用位数，`auto` 模式先试 64 位、遇错回退 32 位。连接串必须是裸 `DSN=…;UID=…;PWD=…`，加花括号会被驱动管理器拒绝（`IM002`）。
+
+**停止真的停止。** 查询跑在 32 位 PowerShell 子进程里，停止 = `taskkill /T /F` 杀掉进程树，数据库会话随之断开。
+
+## 目录
+
+```
+index.js            宿主半：路由、同源校验、SQL 执行、导出、分析、备份还原
+client.js           浏览器半：六个页签的界面
+odbc-query.ps1      32 位 PowerShell ODBC 执行器（JSON 请求/响应文件）
+lib/expr.js         表达式词法/语法/求值
+lib/upgrade.js      存量裸表达式 → SQL 风格（sum/max/min 包裹）的一次性升级
+lib/kpi.js          KPI 解析：依赖计数器、向量序号（含同名计数器多 bin 的列标签）、聚合覆盖、逐行求值计划
+lib/sqlgen.js       跨族 SQL 生成、分页、计数
+lib/sqlconsole.js   SQL 页签：单语句/只读校验、DSN 枚举
+lib/catalog.js      族/粒度/频段映射、维度表达式
+lib/odbc.js         PowerShell 子进程桥、运行登记与取消
+lib/db.js           node:sqlite 元数据库
+lib/report.js       CSV / XLSX 导出组装
+lib/xlsx.js         无第三方依赖的 xlsx 读写（node:zlib）
+seed/counters.json  766 个默认计数器（带 agg 聚合方式）
+seed/kpis.json      19 个默认指标（六类业务域）
+```
+
+元数据库默认在 `%USERPROFILE%\.dsh\kpi-query\metadata.db`，用 Node 内置 `node:sqlite`，无需额外安装。种子数据只在库为空时写入，不会覆盖手工修改。
+
+## 配置
+
+在 `cordis.patch.yml` 或 设置 → 插件 里调整：
+
+| 键 | 默认 | 说明 |
+| --- | --- | --- |
+| `dsn` | `LTE_ENM` | ODBC 数据源名 |
+| `user` | `dcbo` | 登录用户，口令在界面里填 |
+| `pageSize` | `500` | 单页行数 |
+| `timeoutMs` | `300000` | 单次查询超时 |
+| `bitness` | `auto` | `auto` / `x86` / `x64` |
+| `dataDir` | 空 | 元数据库目录，留空用默认位置 |
+| `maxGroups` | `200000` | 分组预算（小区数 × 时间桶数） |
+| `sqlMaxRows` | `1000` | SQL 页签单次最多返回行数（上限 20000，前端只能调小） |
+| `sqlTimeoutMs` | `120000` | SQL 页签单条语句超时 |
+| `sqlAllowWrite` | `false` | 是否允许写语句；默认只读 |
+| `sqlMaxBytes` | `262144` | 单条 SQL 的字节上限 |
+
+## 限制
+
+- 时间范围：天 ≤ 366 天，多小时汇总/小时 ≤ 31 天，15 分钟汇总/15 分钟 ≤ 7 天（服务端校验）。
+- 「多小时汇总」必须至少选一个小时，「15分钟汇总」必须至少选一个 15 分钟时段（否则不知道该汇总哪些时段）。
+- 小区选择 ≤ 2000 个，单页 500 行，单次导出 ≤ 500000 行；超过 50000 行走后台任务下载。
+- 默认只启用 `Counter.xlsx` 里的计数器；其余列可在计数器页搜索后手动启用。
+- 邻区（RELATION）族不在查询页暴露，保留给分析模块的后续版本做 TOP-N 邻区分析。
+- 「上行干扰参考值(未标定)」的单位无法从数据库确认（`SYS.SYSCOLUMN.remarks` 对 pm 计数器全为 NULL，也没有计数器字典表），所以命名为参考值、单位标「相对值」，不要当作 dBm 使用。内置公式为 `10*Log10((sum(pmRadioRecInterferencePwrPrb1)+…+sum(pmRadioRecInterferencePwrPrb100))/3600/1000*40/100/count(DISTINCT EUtranCellFDD)/count(DISTINCT hour_id))-132.453`，结果落在 -105 ~ -121 区间，物理量级像 dBm，但常数 -132.453 的来源仍无法从库内确认，因此单位保持「未标定」。
+
+## 分组列表达式（count(DISTINCT …)）
+
+表达式里可以直接引用分组列做去重计数：`count(DISTINCT EUtranCellFDD)`、`count(DISTINCT hour_id)`、`count(DISTINCT min_id)`、`count(DISTINCT ERBS)`、`count(DISTINCT DIM_CITY)` 等。白名单在 `lib/expr.js` 的 `DIMENSION_NAMES`，作用域键由 `dimensionScopeKey(key, distinct)` 统一生成（`__cd_<key>` / `__cn_<key>`），`lib/kpi.js` 与 `lib/sqlgen.js` 共用，不允许各自拼字符串。
+
+- `lib/kpi.js` 的 `extractCounters` 会跳过这些维度名，所以不会再报「引用了未登记的计数器：EUtranCellFDD」；`extractDimensionCounts` 把它们单独收集成 `plan.dimensionCounts`。
+- `lib/sqlgen.js` 为每个维度生成 `count(distinct 别名.列) as __cd_列` 投影；只含维度计数、不含任何计数器的公式也会照常建一个 plain 族子查询。
+- **只有去重计数那一小段会读明细表，计数器本身留在 `_DAY`**。`_DAY` 视图没有 `HOUR_ID`/`MIN_ID` 列（在 DAY 上 select `HOUR_ID` 直接报 `Column 'HOUR_ID' not found (-143)`），所以公式里出现 `hour_id`/`min_id` 时明细表绕不开。但**不能因此把整条查询换成 `_RAW`**：实测无锡单日，44 个普通指标在 `_DAY` 上 15.4 秒、改读 `_RAW` 变成 91.8 秒（慢 5.95×），46 个指标合并成一条 `_RAW` 查询更是 492 秒 —— 直接撞上 300 秒语句上限，浏览器只显示 `Failed to fetch`。现在的做法是 `buildQuery` 把 `dimensionCounts` 分成两组：普通维度计数正常内联，`hour_id`/`min_id` 这类明细表独有的进一条**只含分组键 + count(distinct) 的窄探测子查询**（`FAMILIES.plain.raw`），再用 `FULL OUTER JOIN` 并回主查询。计数器一个都不进这条子查询，所以它跟窗口长度几乎无关（实测 8 天窗口 5.9 秒、单日 5.3 秒）。
+- 实测效果（46 指标 / 天 / 地市 / 2026-11-19..26）：改前 **346,840ms 超时失败**，改后 **85.8 秒成功**、24 行；cell 维度单日 46 指标 31.1 秒；不含 `hour_id` 的 44 指标仍是纯 `_DAY`、无探测子查询。
+- 多族查询里维度列用 `coalesce(T0.__cd_x, T1.__cd_x, …) as __cd_x` 投影，因为向量族只覆盖部分小区，两侧去重数不同，取第一个非空即最宽行集；**只有一个持有者时不套 `coalesce`**（IQ 会报 `Wrong number of parameters to function 'coalesce'`），且持有者必须按「该侧真的投影了这一列」来登记 —— 明细探测子查询存在时 `_DAY` 侧根本没有 `__cd_hour_id`，写成 `T0.__cd_hour_id` 会报 `Column '__cd_hour_id' not found`。
+- **维度列在每个 SELECT 列表里只能出现一次**。多族合并时如果既投影 `T0.__cd_x` 又投影 `coalesce(T0.__cd_x, T1.__cd_x) as __cd_x`，IQ 会直接报 `Column '__cd_eutrancellfdd' found in more than one table or it is used more than once in the SELECT list -- it needs a correlation name`。所以 `combineFamilies` 里各族的 `select` 都跳过维度列，只在所有 join 之后统一输出一次 coalesce。
+- 分析页跨天汇总时，维度计数**不能相加**（同一小时每天都有，相加会声称一周有 7×24 小时），代码里取各天最大值即「最宽单日覆盖」。
+- 分析页对「是否需要明细表」的公式改成**每个窗口各查一次**（本期 / 环比 / 同比），而不是一次扫 `min(本期, 环比, 同比) .. max(...)` 的整年区间。整年单次扫描在 `_DAY` 上虽然能跑，但一旦公式含 `count(DISTINCT hour_id)` 而被迫走 `_RAW`（每天约 300 万行）就永远跑不完；按窗口分次查询的耗时与用户选的窗口成正比，普通指标也因此更快（无锡+常州 3 天窗口、3 个指标：单次整年扫描 42 秒 → 分窗口 28 秒）。实测无锡+常州 3 天窗口的干扰指标：3 次查询共约 58 秒，`current` -103.45 / -105.07 dBm，`prev` 与 `current` 差 0.01 dB 量级，`yoy` 为 `null`（2025-11 的 V/RAW 数据不在保留期）。
+- 某个窗口查不到数据（例如同比落在保留期之外）时只跳过该窗口，其他窗口照常返回，前端显示空值加「最早可用」提示。
+
+
+## 前端视觉（impeccable 编辑海报风格）
+
+界面按 impeccable 设计语言重做：奶油纸底 + 焦橙分块 + 琥珀品牌色，报头顶部一条 `amber → rust` 的 4px 分色条，当前页签是焦橙实心标签，面板标题带焦橙竖标，按钮为胶囊形，表格数字用 `tabular-nums` 对齐、异常单元格靠左侧 3px 色条 + 底色 tint 表达（不靠彩色文字，避免低对比）。
+
+- 全部样式集中在 `client.js` 的 `CSS` 模板字面量里，用 `.dshkpiq-root` 上的一组局部令牌（`--kpiq-*`）驱动，**没有硬编码主题色**：表面色一律由宿主令牌 `color-mix()` 派生（`--kpiq-paper` = 奶油 9% 混 `--dsw-alias-bg-layer-1`），因此浅色/深色主题都成立。宿主只定义 14 个 `--dsw-*` 令牌，`--dsw-radius-*`、`--dsw-font-family`、`--dsw-elevation-*` 都不存在，圆角/字体/阴影由局部令牌给值。
+- 字体栈 `"Chakra Petch", "Bahnschrift", "Segoe UI", "Microsoft YaHei", system-ui` 与 `"JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace`：装了 Chakra Petch / JetBrains Mono 就自动用上，没装则退化到 Windows 自带的 Bahnschrift / Consolas（本机就是这种情况）。
+- 字号只用 12 / 14 / 16 / 20 / 24 / 32，间距只用 4 / 8 / 12 / 16 / 24 / 32；`prefers-reduced-motion` 下关闭全部过渡；所有可交互元素都有 `:focus-visible` 琥珀描边（2px + 2px offset）。
+- 文字对比度：主文字 ≥15:1、次级文字 ≥7:1（`--kpiq-muted` 由主文字与纸底混合得到，而不是直接用宿主的 `label-secondary`，那个在奶油底上只有约 4.6:1）；强调文字与危险按钮色与主文字混合，浅深主题都 ≥4.5:1。横幅正文用主文字色，状态只靠左侧色条和底色表达。
+- 校验脚本：`_classaudit.mjs` 检查 CSS 与 JS 的类名一一对应（76 个类名全部有样式，无遗漏），`_contrast*.mjs` 逐对计算 WCAG 比值。
+
+
+## 同一个向量计数器的多个 DCVECTOR_INDEX（QCI1 / QCI5）
+
+一个向量计数器常常需要同时按多个 `DCVECTOR_INDEX` 取值：`QCI1_ERAB建立成功率` 读 `pmErabEstabSuccInitQci` 的 bin 1，`QCI5_ERAB建立成功率` 读同一个物理列的 bin 5。以前 `planQuery` 会把「同一计数器两个 bin」当成错误（`计数器 … 在同一个查询里被要求使用不同的向量序号，请分成两次查询`），只要指标全选就必然触发。
+
+现在**每个 (计数器, bin) 是一条独立的投影**，各自带唯一列标签：
+
+- 列标签由 `lib/kpi.js` 的 `counterColumn(name, vectorIndex)` 生成：无 bin 时就是裸计数器名（保持旧行为，CSV、原始列展示都不变），有 bin 时是 `<计数器>__v<bin>`，例如 `pmErabEstabSuccInitQci__v1` 与 `pmErabEstabSuccInitQci__v5`。`lib/sqlgen.js` 生成投影、`buildScope` 回读结果都调用它，不允许各自拼字符串。
+- `planQuery` 的去重键从 `族:计数器` 改为 `族:计数器:bin:条件`；「同一 bin 却被要求不同聚合方式（SUM 与 MAX）」仍然报错，因为那确实无法在一条 SQL 里表达。
+- 一个指标内部**可以**引用同一计数器的多个 bin（见下一节的加权平均类指标），每个 bin 是一条独立投影。
+- 分析页的跨天窗口汇总按列标签聚合（`counter.column`），所以两个 bin 在同一次分析里各自累加、互不干扰。
+
+实测（无锡+常州、cell 粒度、小时 07/08、全部 34 个指标）：修复前直接 500 报错；修复后 `200`，2 个小区 × 2 小时 = 4 行，`pmErabEstabSuccInitQci__v1` 与 `__v5` 各一列，`QCI1`/`QCI5` 建立成功率都算到 1（100%）；城市×小时 34 指标 10 行耗时 8.6 秒（`plain`+`vector`+`relation` 三族 FULL OUTER JOIN）；`/export` CSV 表头 `日期,地市,QCI1_ERAB建立成功率(%),QCI5_ERAB建立成功率(%)`；`/analysis` 两指标同样正常。
+
+
+## 向量计数器的区间条件（CQI 分布类指标）
+
+分布型计数器要按**区间**读，而不是单个 bin。CQI 上报是 16 档分布（bin N 就是「CQI = N」），所以「64QAM 占比」是 `DCVECTOR_INDEX >= 10`、「CQI 低比例」是 `DCVECTOR_INDEX < 7`，分母则是**全部 bin 的总和** —— 同一个物理列在同一条 SQL 里被读了两次，一次带区间、一次不带。
+
+以前 `extractVectorBins` 只认等值（`DCVECTOR_INDEX = N`），区间拿不到 bin，`buildScope` 里的 `DCVECTOR_INDEX` 是 `null`；`case when null >= 10` 按 null 传播判为不匹配，整个 `case` 落到 ELSE 的 `0`，于是分子恒 0、分母是真实总和，这三个指标永远显示 `0.000`。
+
+现在区间会被**改写成独立投影**：
+
+- `applyVectorSlices(ast)` 在 `lib/kpi.js` 里就地改写 AST：把 `sum(case when DCVECTOR_INDEX >= 10 then pmX else 0 end)` 整个 `case` 节点换成一个列引用，标签由 `sliceColumn(name, slice)` 生成（`pmRadioUeRepCqiDistr__vge10`、`__vge7`、`__vlt7`）。改写发生在 AST 上而不是传一个 bin 参数，这正是分子带区间、分母不带区间能共存的原因 —— 它们是同一列的两次投影。
+- 只识别「单 when + else 为 0 或缺省 + then 归一为单个计数器（可被 `sum/max/min` 包裹）」这一种形状；`BETWEEN` 之类的复合条件暂不支持。
+- `extractCounters` 必须在改写**之前**跑，否则会读到合成标签 `__vge10` 并误报「未登记的计数器」；`resolveKpi` 里这个顺序有注释说明。
+- 去重键把区间也纳入身份（`族:计数器:bin:区间`）；同一物理列的不同区间各自一条投影，互不覆盖。`buildScope` 把带区间的读值写到自己的合成键上，裸名留给分母。
+- 区间只对向量族有意义：对非向量计数器写区间会报 `指标「X」对非向量型计数器 Y 使用了 DCVECTOR_INDEX 区间条件`。
+- `sqlgen` 里 SUM 型区间生成 `sum(case when <alias>.DCVECTOR_INDEX >= 10 then <alias>.pmX else 0 end)`；MAX/MIN 型沿用既有规则不带 `else 0`（否则 MAX 恒为 0）。
+
+实测（无锡、2026-11-20、城市×天、`V_DAY`，bin 普查 total = 194,806,562,794）：`>= 10` 得 `160,070,543,823`、`>= 7` 得 `186,855,054,483`、`< 7` 得 `7,951,508,311`，三者算成 **82.1690% / 95.9183% / 4.0817%**，且「优良率 + 低比例 = 100%」。修复前三个指标都是 `0.000`。改用小时维度得 81.7260% / 95.7804% / 4.2196%（不同时间口径，量级一致）；`/analysis` 三天窗口 current/prev/yoy 全部正常、`severity=ok`；`/export` CSV 输出真实百分比；`/kpi/validate` 每个指标 2 个计数器投影、0 条告警。
+
+
+## 加权平均类指标（CCE利用率：同一计数器读 20 个 bin）
+
+`CCE利用率` 是 CCE 占用率的加权均值：`pmPdcchCceUtil` 在 `DCVECTOR_INDEX` 0…19 各国标区间里的数量，分别按 2.5%、7.5%…97.5% 加权，再除以总和。也就是**一个指标里同一计数器要读 20 次**。
+
+以前 `resolveKpi` 里有 `if (vectorBins.length > 1) throw 指标「X」同时引用了多个向量序号（…），一个指标只能使用一个`，这类公式根本存不进去；全选 44 个指标时更是直接 500。
+
+现在等值 bin 走的也是「选择器（slice）」这一条路径：
+
+- `SLICE_OPS` 加入 `=`，`sliceColumn` 对 `op === '='` 复用 `counterColumn(base, value)`，所以列标签仍是历史拼写 `pmPdcchCceUtil__v0` … `__v19`，已有的模板、导出表头、列引用都不失效；非等值才用 `__vge10` / `__vlt7` 这种带操作码的形式。
+- `applyVectorSlices` 同时处理等值与区间，`resolveKpi` 不再限制 `vectorBins.length`。
+- 分母的裸引用只在**真的还有裸引用**时才追加投影：`bareUsed` 收集改写后残留的 identifier，`needsBare = bareUsed.has(name) || !slices.length`。因此纯选择器公式不会多出一列没人读的投影，而 `(…)/sum(pmPdcchCceUtil)` 这种带分母的公式仍然会投影裸列。
+- 去重键带上条件（`族:计数器:bin:条件`），20 个 bin 各自一条投影，互不覆盖。
+
+实测（无锡、2026-11-20、城市×天）：21 条投影（1 条裸列作分母 + 20 条 bin），SQL 2508 字符，查询 1.5 秒。区间分布极不均衡 —— bin 0 占 **76.63%**、bin 1 占 10.42%、bin 2 占 3.89%，bin 8 以后每个都不到 0.2%，所以加权均值只有 **5.3154**（不是 50% 附近的中位区间）。这个数字是真实的运营状况（绝大多数 CCE 占用落在最低一档），不是聚合错误：手工按 20 个 bin 重算与表达式引擎的输出完全一致。
+
+注意量纲：权重 2.5…97.5 本身就是百分数，所以商是**百分数单位**（5.3154 表示 5.3154%）。若 KPI 的单位填写 `%`，`displayValue` 会再乘 100 变成 `531.54%`。要么把单位改成「相对值」，要么在公式末尾补 `/100`，二选一即可。线上 `CCE利用率` 已经补了 `/100`，所以查询结果是 `0.053154`、界面显示 `5.3154%`。
+
+### 同一 bin 在公式里出现两次
+
+`VOLTE语音掉话率_Act` 的分子和分母末项都是同一个 bin：`sum(case when DCVECTOR_INDEX=1 then pmErabRelAbnormalEnbActQci else 0 end)` 出现两次。
+
+`applyVectorSlices` 原本在「这个 (计数器, 条件) 已经登记过」时 `return`，于是**第二次出现的 `case` 节点没有被改写**。`extractVectorBins` 随后仍然看到那个残留的 `DCVECTOR_INDEX = 1`，于是额外追加了一条裸投影 `pmErabRelAbnormalEnbActQci__v1` —— 与已经登记的那条**标签完全相同**，IQ 直接报：
+
+```
+Alias 'pmErabRelAbnormalEnbActQci__v1' is not unique
+```
+
+修法是改写与登记解耦：只要形状匹配就一律把 `case` 换成列引用，只在 `slices` 里首次登记（`if (!slices.has(id)) slices.set(...)`）。这样重复出现的 bin 收敛到同一条投影，`extractVectorBins` 也再没有残留可读。全 44 个指标一起 plan 时，投影数从 217 降到 **216**，重复标签为 0。
+
+实测（无锡、2026-11-20、城市×天、5 个指标混查）：`/preview` 里 `pmErabRelAbnormalEnbActQci__v1` 只出现 1 次；`/query` 200、10.1 秒；`VOLTE语音掉话率_Act = 0.0001`、`CCE利用率 = 0.053154`、`64QAM占比 = 82.1690%`、`CQI优良率 = 95.9183%`、`CQI低比例 = 4.0817%`；`/export` CSV 一行数据全对；`/analysis` 两指标 `sev=ok`。
+
+顺带说明：44 个指标全选 + 城市×天会超过 300 秒查询上限（多个指标强制走 `_RAW` 明细，是既有超时保护，不是本次缺陷）。按需选择指标即可。
+
+
+## 卸载
+
+`plugin_manager` → `remove_bundle`，或在 `dsh plugin --profile desktop remove @local/dsh-kpi-query`。元数据库不会被自动删除，需要时手工删掉 `%USERPROFILE%\.dsh\kpi-query`。
