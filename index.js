@@ -44,6 +44,7 @@
  *   GET  /download/<id>     download a finished export
  *
  *   POST /analysis          exception analysis over three time windows
+ *   POST /dashboard         per-city multi-KPI daily trend board
  *   POST /sql/run           run one hand-written statement (SQL tab)
  *   POST /sql/test          connectivity probe for the SQL tab
  *   GET  /sql/dsns          ODBC DSNs found in the registry
@@ -79,6 +80,7 @@ import {
 import { planQuery, buildScope, evaluateKpi } from './lib/kpi.js';
 import { validate as validateExpression, dimensionScopeKey } from './lib/expr.js';
 import { upgradeExpression } from './lib/upgrade.js';
+import { analyzeTrend, normalizeSensitivity } from './lib/trend.js';
 import { buildExportTable, toCsv, toXlsx } from './lib/report.js';
 import { readXlsxBuffer, writeXlsxBuffer } from './lib/xlsx.js';
 import { SQL_MAX_ROWS_LIMIT, analyzeSql, listDsns, normalizeDsn } from './lib/sqlconsole.js';
@@ -639,13 +641,22 @@ export function apply(ctx, config = {}) {
     if (!kpis.length) throw httpError(400, '请至少选择一个指标', 'BAD_KPI');
     const plan = planQuery(kpis, counterLookup);
     const filters = normalizeFilters(body.filters ?? body);
-    const query = buildQuery({
-      grain: body.grain ?? 'day',
-      dimension: body.dimension ?? 'cell',
-      filters,
-      counterDefs: plan.counterDefs,
-      dimensionCounts: plan.dimensionCounts,
-    });
+    // buildQuery rejects bad filter combinations (reversed range, hours on a day
+    // grain, unknown band…). Those are caller mistakes, not server faults, so
+    // they must surface as 400 rather than the generic 500 below.
+    let query;
+    try {
+      query = buildQuery({
+        grain: body.grain ?? 'day',
+        dimension: body.dimension ?? 'cell',
+        filters,
+        counterDefs: plan.counterDefs,
+        dimensionCounts: plan.dimensionCounts,
+      });
+    } catch (error) {
+      if (error?.name === 'SqlBuildError') throw httpError(400, error.message, 'BAD_FILTER');
+      throw error;
+    }
     return { kpis, plan, filters, query, grain: body.grain ?? 'day', dimension: body.dimension ?? 'cell' };
   }
 
@@ -1798,6 +1809,206 @@ order by c.column_name`;
     });
   }
 
+  /* ------------------------------------------------------------- dashboard */
+
+  /**
+   * Multi-city, multi-KPI daily trend board.
+   *
+   * One query at day grain / city dimension returns every (city, day) row for the
+   * selected KPIs, and evaluating a KPI on a single (city, day) row is exactly what
+   * the query tab already does per result row — a day bucket is the finest grain
+   * `_DAY` has, so the series feeding the charts needs no roll-up at all.
+   *
+   * The trend verdict itself comes from lib/trend.js, which combines the
+   * least-squares slope, its R² and a first-half/second-half comparison, so a
+   * single noisy endpoint cannot turn a flat series into 恶化.
+   */
+  async function handleDashboard(req, res) {
+    if (!allowsNodeRequest(req)) throw httpError(403, 'forbidden', 'FORBIDDEN');
+    const body = await readJsonBody(req);
+    const prepared = await prepare({ ...body, grain: 'day', dimension: 'city' });
+    const sensitivity = normalizeSensitivity(body.sensitivity);
+    const { filters } = prepared;
+
+    const days = dayCount(filters.from, filters.to);
+    if (days > 400) {
+      throw httpError(400, `看板最多对比 400 天，当前选择了 ${days} 天，请缩短日期范围`, 'RANGE_TOO_LONG');
+    }
+
+    // Per-row cost is one tuple per city per day, so the guard is much looser than
+    // the query tab's cells x buckets estimate — but it still exists.
+    const cityEstimate = Math.max(1, filters.cities.length || 3);
+    if (days * cityEstimate > settings.maxGroups) {
+      throw httpError(400, '看板的分组数量超过上限，请缩短日期范围', 'TOO_MANY_GROUPS');
+    }
+
+    const sql = fullQuery(prepared.query, MAX_EXPORT_ROWS);
+    const result = await runSql(sql, {
+      maxRows: MAX_EXPORT_ROWS,
+      label: 'dashboard',
+      timeoutMs: settings.timeoutMs,
+    });
+    const raw = rowsToObjects(result);
+
+    // The axis is the requested range, not the dates that happen to have data: a
+    // city with a gap has to keep the gap, otherwise the line would silently
+    // bridge it and a real outage would read as a smooth trend.
+    const dates = [];
+    for (let index = 0; index < days; index += 1) dates.push(shiftDays(filters.from, index));
+    const onAxis = new Set(dates);
+
+    // Keyed by SQL projection label, not the bare counter name — the same vector
+    // counter can be projected twice at different DCVECTOR_INDEX bins.
+    const counterNames = prepared.plan.counterDefs.map((counter) => counter.column ?? counter.name);
+    const dimensionColumns = (prepared.plan.dimensionCounts ?? []).map((item) =>
+      dimensionScopeKey(item.key, item.distinct),
+    );
+
+    const order = [];
+    const byCity = new Map();
+    for (const row of raw) {
+      const city = String(row.DIM_CITY ?? '').trim() || '(未知)';
+      const date = String(row.DATE_ID ?? '').slice(0, 10);
+      if (!onAxis.has(date)) continue;
+      let entry = byCity.get(city);
+      if (!entry) {
+        entry = { city, byDate: new Map() };
+        byCity.set(city, entry);
+        order.push(city);
+      }
+      const sums = {};
+      for (const name of counterNames) {
+        const value = row[name];
+        sums[name] = typeof value === 'number' && Number.isFinite(value) ? value : null;
+      }
+      for (const name of dimensionColumns) {
+        const value = row[name];
+        sums[name] = typeof value === 'number' && Number.isFinite(value) ? value : null;
+      }
+      entry.byDate.set(date, sums);
+    }
+    order.sort((left, right) => left.localeCompare(right, 'zh-Hans-CN'));
+
+    const kpis = kpiView(prepared.plan);
+    // Per-board direction override, keyed by KPI id. The dictionary's direction is
+    // not trustworthy for ratio KPIs (RRC建立成功率 is stored as 'high' although a
+    // fall is the bad case), so the board has to let the user correct it. Doing it
+    // here — before the trends are computed — keeps verdict, summary and the
+    // worst/best pick consistent, instead of flipping labels on the client.
+    const overrides = body.directionOverrides && typeof body.directionOverrides === 'object' ? body.directionOverrides : {};
+    const boards = kpis.map((kpi, index) => {
+      const item = prepared.plan.plans[index];
+      const declared = kpi.direction === 'low' ? 'low' : 'high';
+      const requested = overrides[String(kpi.id)];
+      const direction = requested === 'low' || requested === 'high' ? requested : declared;
+
+      const cities = order.map((city) => {
+        const entry = byCity.get(city);
+        const values = dates.map((date) => {
+          const sums = entry.byDate.get(date);
+          if (!sums) return null;
+          const value = evaluateKpi(item, buildScope({ ...sums }, item));
+          return typeof value === 'number' && Number.isFinite(value) ? value : null;
+        });
+        const lastValue = values.length ? values[values.length - 1] : null;
+        return {
+          city,
+          values,
+          trend: analyzeTrend(dates.map((date, position) => ({ date, value: values[position] })), direction, sensitivity),
+          severity: severityOf({ ...kpi, direction }, lastValue),
+        };
+      });
+
+      // Province-level read: the unweighted mean of the city values per day. It is
+      // labelled 各地市均值 in the UI because it is deliberately NOT a total —
+      // summing a ratio across cities would be meaningless.
+      const overallValues = dates.map((date, position) => {
+        const present = cities.map((city) => city.values[position]).filter((value) => value !== null);
+        if (!present.length) return null;
+        return present.reduce((sum, value) => sum + value, 0) / present.length;
+      });
+      const overall = {
+        label: '各地市均值',
+        values: overallValues,
+        trend: analyzeTrend(dates.map((date, position) => ({ date, value: overallValues[position] })), direction, sensitivity),
+      };
+
+      let worsening = 0;
+      let improving = 0;
+      let flat = 0;
+      let none = 0;
+      for (const city of cities) {
+        // Bucket by verdict first so the four pills always add up to the number of
+        // cities. 'none' means "too few readings", which is a different fact from
+        // a flat verdict on a full series, so it is checked after the verdict.
+        const verdict = city.trend.verdict;
+        if (verdict === 'worsening') worsening += 1;
+        else if (verdict === 'improving') improving += 1;
+        else if (city.trend.confidence === 'none') none += 1;
+        else flat += 1;
+      }
+
+      // The city to look at first: the steepest move *toward the bad side*, and
+      // only among cities whose verdict actually says so. Naming a 平稳 city as
+      // 恶化最快 would put a red bold line on a board with nothing wrong.
+      const sized = cities.filter((city) => typeof city.trend.slopePct === 'number');
+      const badSign = direction === 'low' ? -1 : 1;
+      const scored = sized.map((city) => ({
+        city: city.city,
+        score: city.trend.slopePct * badSign,
+        verdict: city.trend.verdict,
+      }));
+      scored.sort((left, right) => right.score - left.score);
+      const worst = scored.length && scored[0].score > 0 && scored[0].verdict === 'worsening'
+        ? { city: scored[0].city, slopePct: scored[0].score }
+        : null;
+      const best = scored.length && scored[scored.length - 1].score < 0 && scored[scored.length - 1].verdict === 'improving'
+        ? { city: scored[scored.length - 1].city, slopePct: scored[scored.length - 1].score }
+        : null;
+
+      return {
+        ...kpi,
+        direction,
+        // What the dictionary said, so the UI can mark the board as corrected and
+        // offer a one-click restore instead of hiding the fact of the override.
+        declaredDirection: declared,
+        dates,
+        overall,
+        cities,
+        summary: { cities: cities.length, worsening, improving, flat, none, worst, best },
+      };
+    });
+
+    const store_ = await ready();
+    store_.logRun({ sql, rows: raw.length, elapsedMs: result.elapsedMs, ok: true });
+
+    let availability = [];
+    try {
+      const available = await runSql(buildAvailabilityQuery({ from: filters.from, to: filters.to }), {
+        label: 'dashboard-availability',
+        timeoutMs: settings.countTimeoutMs,
+      });
+      availability = rowsToObjects(available).map((row) => ({ table: row.TBL, min: row.MIN_D, max: row.MAX_D }));
+    } catch (error) {
+      ctx.logger?.warn?.(`[kpi-query] dashboard availability failed: ${error?.message ?? error}`);
+    }
+
+    sendJson(res, 200, {
+      ok: true,
+      dimension: 'city',
+      span: days,
+      dates,
+      filters,
+      sensitivity,
+      boards,
+      rowCount: raw.length,
+      elapsedMs: result.elapsedMs,
+      truncated: result.truncated,
+      warnings: prepared.plan.warnings ?? [],
+      availability,
+    });
+  }
+
   function severityOf(kpi, value) {
     if (value === null || value === undefined) return 'none';
     const warn = kpi.warnValue === null || kpi.warnValue === undefined ? null : Number(kpi.warnValue);
@@ -1920,6 +2131,7 @@ order by c.column_name`;
         }),
 
         ctx.webServer.register({ kind: 'exact', path: `${ROUTE_BASE}/analysis`, handler: nodeRoute(handleAnalysis) }),
+        ctx.webServer.register({ kind: 'exact', path: `${ROUTE_BASE}/dashboard`, handler: nodeRoute(handleDashboard) }),
         ctx.webServer.register({ kind: 'exact', path: `${ROUTE_BASE}/sql/run`, handler: nodeRoute(handleSqlRun) }),
         ctx.webServer.register({ kind: 'exact', path: `${ROUTE_BASE}/sql/test`, handler: nodeRoute(handleSqlTest) }),
         ctx.webServer.register({ kind: 'exact', path: `${ROUTE_BASE}/sql/dsns`, resource: resourceRoute(handleSqlDsns) }),

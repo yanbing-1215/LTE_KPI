@@ -24,6 +24,7 @@ window.__ModuleLoader__.load({
       { id: 'kpi', label: '指标' },
       { id: 'counter', label: '计数器' },
       { id: 'analysis', label: '分析' },
+      { id: 'dashboard', label: '看板' },
       { id: 'sql', label: 'SQL' },
     ];
 
@@ -379,6 +380,7 @@ window.__ModuleLoader__.load({
   /* 强调文字（eyebrow / 危险按钮）：与主文字色混合，浅深两个主题都 ≥4.5:1 */
   --kpiq-accent: color-mix(in srgb, var(--kpiq-rust) 70%, var(--kpiq-ink));
   --kpiq-bad: color-mix(in srgb, var(--dsw-alias-state-error-primary) 70%, var(--kpiq-ink));
+  --kpiq-good: color-mix(in srgb, var(--dsw-alias-state-success-primary) 70%, var(--kpiq-ink));
   --kpiq-line: var(--dsw-alias-border-l1);
   --kpiq-line2: var(--dsw-alias-border-l2);
   --kpiq-hover: color-mix(in srgb, var(--kpiq-ink) 8%, transparent);
@@ -386,6 +388,24 @@ window.__ModuleLoader__.load({
   --kpiq-ring: 0 0 0 3px color-mix(in srgb, var(--kpiq-amber) 38%, transparent);
   --kpiq-shadow: 0 1px 2px rgba(17, 24, 39, 0.06);
   --kpiq-shadow-pop: 0 14px 36px rgba(17, 24, 39, 0.18), 0 2px 8px rgba(17, 24, 39, 0.08);
+  /* 一个地市一种颜色：柱状图靠颜色区分地市，图例逐一列出「色块 → 地市」。
+     每个色相**再与主文字色混合 28%**（与 --kpiq-bad/--kpiq-good 同一手法），
+     于是深色主题下柱子自动变亮、浅色主题下自动加深。纯字面色值在深色底上
+     有几档几乎看不见（实测最差只有 3.76:1），混合后浅色主题最差 5.50:1、
+     深色主题最差 4.19:1，都过 WCAG AA 的非文本对比要求。
+     排列顺序也按「相邻色差最大」挑过：同一天里相邻两根柱子最小色差 dE 38.9，
+     不会看成同一种颜色；十色离琥珀均值柱（#CC8800）最少 dE 36，不会被误读成均值。
+     地市多于 10 个时循环使用，图例里的名字仍然唯一。 */
+  --kpiq-city-1: color-mix(in srgb, #2F6FB0 72%, var(--kpiq-ink)); /* 蓝 */
+  --kpiq-city-2: color-mix(in srgb, #2F855A 72%, var(--kpiq-ink)); /* 绿 */
+  --kpiq-city-3: color-mix(in srgb, #DB2777 72%, var(--kpiq-ink)); /* 洋红 */
+  --kpiq-city-4: color-mix(in srgb, #7E3AF2 72%, var(--kpiq-ink)); /* 紫 */
+  --kpiq-city-5: color-mix(in srgb, #0891B2 72%, var(--kpiq-ink)); /* 青 */
+  --kpiq-city-6: color-mix(in srgb, #4D7C0F 72%, var(--kpiq-ink)); /* 橄榄 */
+  --kpiq-city-7: color-mix(in srgb, #C05621 72%, var(--kpiq-ink)); /* 焦橙 */
+  --kpiq-city-8: color-mix(in srgb, #4A5568 72%, var(--kpiq-ink)); /* 石板灰 */
+  --kpiq-city-9: color-mix(in srgb, #9B2C2C 72%, var(--kpiq-ink)); /* 砖红 */
+  --kpiq-city-10: color-mix(in srgb, #1D4ED8 72%, var(--kpiq-ink)); /* 靛蓝 */
   --kpiq-radius: 12px;
   --kpiq-radius-sm: 8px;
   --kpiq-font: "Chakra Petch", "Bahnschrift", "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
@@ -1212,6 +1232,251 @@ window.__ModuleLoader__.load({
 .dshkpiq-table td.dshkpiq-sqlNull {
   color: var(--kpiq-muted);
   font-style: italic;
+}
+
+/* ---------------------------------------------------------------- 指标看板 */
+.dshkpiq-boardFilters {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.dshkpiq-boardFilters .dshkpiq-field {
+  min-width: 168px;
+}
+.dshkpiq-sens {
+  display: inline-flex;
+  gap: 4px;
+  padding: 2px;
+  border: 1px solid var(--kpiq-line);
+  border-radius: 999px;
+  background: var(--dsw-alias-bg-base);
+}
+.dshkpiq-sensBtn {
+  border: 0;
+  background: transparent;
+  color: var(--kpiq-muted);
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.dshkpiq-sensBtn:hover {
+  background: var(--kpiq-hover);
+  color: var(--kpiq-ink);
+}
+.dshkpiq-sensBtn:focus-visible {
+  outline: 2px solid var(--kpiq-amber);
+  outline-offset: 2px;
+}
+.dshkpiq-sensBtnActive {
+  background: var(--kpiq-amber);
+  color: var(--kpiq-amber-ink);
+  font-weight: 700;
+}
+.dshkpiq-boardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.dshkpiq-board {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--kpiq-line);
+  border-radius: var(--kpiq-radius);
+  background: var(--dsw-alias-bg-base);
+  box-shadow: var(--kpiq-shadow);
+}
+/* 状态靠左侧色条表达，文字仍是主文字色，避免把低对比的绿/红当正文。 */
+.dshkpiq-boardWorsening {
+  border-left: 3px solid var(--kpiq-bad);
+}
+.dshkpiq-boardImproving {
+  border-left: 3px solid var(--kpiq-good);
+}
+.dshkpiq-boardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dshkpiq-boardTitle {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.dshkpiq-boardUnit {
+  color: var(--kpiq-muted);
+  font-family: var(--kpiq-mono);
+  font-size: 12px;
+  font-weight: 400;
+}
+.dshkpiq-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--kpiq-line2);
+  border-radius: 999px;
+  background: var(--dsw-alias-bg-layer-2);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.dshkpiq-verdictWorsening {
+  color: var(--kpiq-bad);
+  border-color: color-mix(in srgb, var(--kpiq-bad) 42%, transparent);
+  background: color-mix(in srgb, var(--kpiq-bad) 12%, transparent);
+}
+.dshkpiq-verdictImproving {
+  color: var(--kpiq-good);
+  border-color: color-mix(in srgb, var(--kpiq-good) 42%, transparent);
+  background: color-mix(in srgb, var(--kpiq-good) 12%, transparent);
+}
+.dshkpiq-verdictFlat {
+  color: var(--kpiq-muted);
+}
+.dshkpiq-chart {
+  position: relative;
+  width: 100%;
+}
+.dshkpiq-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.dshkpiq-chartGrid line {
+  stroke: var(--kpiq-line);
+  stroke-width: 1;
+}
+.dshkpiq-chartGrid text {
+  fill: var(--kpiq-muted);
+  font-family: var(--kpiq-mono);
+  font-size: 11px;
+}
+/* 地市柱的颜色由图表内联给出（每个地市一种，见 CITY_COLOR_SLOTS），
+   这里只控制不透明度：实心柱太抢眼，叠在同一天的组里会糊成一片。 */
+.dshkpiq-bar {
+  opacity: 0.82;
+}
+.dshkpiq-barWorst {
+  opacity: 1;
+  stroke: var(--kpiq-bad);
+  stroke-width: 1.5px;
+}
+.dshkpiq-barBest {
+  opacity: 1;
+  stroke: var(--kpiq-good);
+  stroke-width: 1.5px;
+}
+.dshkpiq-barOverall {
+  fill: var(--kpiq-amber);
+  opacity: 0.95;
+}
+.dshkpiq-barLabel {
+  fill: var(--kpiq-muted);
+  font-family: var(--kpiq-mono);
+  font-size: 9.5px;
+}
+.dshkpiq-barLabelStrong {
+  fill: var(--kpiq-ink);
+  font-weight: 600;
+}
+.dshkpiq-chartEmpty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  border: 1px dashed var(--kpiq-line2);
+  border-radius: var(--kpiq-radius-sm);
+  color: var(--kpiq-muted);
+  font-family: var(--kpiq-mono);
+  font-size: 12px;
+}
+.dshkpiq-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  color: var(--kpiq-muted);
+  font-size: 12px;
+}
+.dshkpiq-legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+/* 图例的引导词，压低存在感，只用来点明「下面的色块是地市」 */
+.dshkpiq-legendLabel {
+  font-family: var(--kpiq-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--kpiq-muted);
+  opacity: 0.75;
+}
+.dshkpiq-swatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: currentColor;
+}
+/* 地市图例色块：实心方块，颜色直接来自柱子的 fill */
+.dshkpiq-legendSwatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  flex: 0 0 auto;
+}
+.dshkpiq-boardSummary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dshkpiq-pill {
+  padding: 2px 8px;
+  border: 1px solid var(--kpiq-line);
+  border-radius: 999px;
+  color: var(--kpiq-muted);
+  font-family: var(--kpiq-mono);
+  font-size: 12px;
+}
+.dshkpiq-pillBad {
+  color: var(--kpiq-bad);
+  border-color: color-mix(in srgb, var(--kpiq-bad) 42%, transparent);
+}
+.dshkpiq-pillGood {
+  color: var(--kpiq-good);
+  border-color: color-mix(in srgb, var(--kpiq-good) 42%, transparent);
+}
+.dshkpiq-boardFoot {
+  color: var(--kpiq-muted);
+  font-family: var(--kpiq-mono);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.dshkpiq-dirBtn {
+  margin-top: 4px;
+  display: inline-block;
+  background: none;
+  cursor: pointer;
+  font-family: var(--kpiq-mono);
+  font-size: 12px;
+}
+.dshkpiq-dirBtn:hover {
+  background: var(--kpiq-hover);
+  color: var(--kpiq-ink);
+}
+.dshkpiq-dirBtn:focus-visible {
+  outline: 2px solid var(--kpiq-amber);
+  outline-offset: 2px;
 }
 
 /* ---------------------------------------------------------------- 动效偏好 */
@@ -2991,6 +3256,704 @@ window.__ModuleLoader__.load({
       );
     }
 
+    /* ----------------------------------------------------------- dashboard tab */
+
+    const SENSITIVITY_OPTIONS = [
+      { id: 'sensitive', label: '敏感' },
+      { id: 'standard', label: '标准' },
+      { id: 'relaxed', label: '保守' },
+    ];
+    const VERDICT_TEXT = { worsening: '恶化', improving: '改善', flat: '平稳' };
+    const VERDICT_CLASS = { worsening: 'dshkpiq-verdictWorsening', improving: 'dshkpiq-verdictImproving', flat: 'dshkpiq-verdictFlat' };
+    const BOARD_CLASS = { worsening: 'dshkpiq-boardWorsening', improving: 'dshkpiq-boardImproving', flat: '' };
+    const CONFIDENCE_TEXT = { strong: '趋势明确', moderate: '趋势较明显', weak: '趋势不显著', none: '数据不足' };
+
+    /**
+     * The six KPIs the board opens with. Matched by name (the dictionary is
+     * user-editable, so ids move between installs); a name that is missing or
+     * disabled is skipped instead of failing the whole default selection.
+     */
+    const DASHBOARD_DEFAULT_KPIS = ['数据业务流量_GB', '小区级切换成功率', '异频切换准备成功率', '同频切换准备成功率', 'VOLTE语音话务量', 'E-RAB掉线率'];
+
+    /**
+     * Dashboard state lives outside the component because switching tabs unmounts
+     * it: the user expects to leave the board and come back to the same filters,
+     * sensitivity and charts without paying for the query again.
+     */
+    const DASHBOARD_STATE = { draft: null, sensitivity: 'standard', result: null, flipped: {}, expanded: {}, autoRan: false };
+
+    /**
+     * Compact axis/label format. A bar label has to survive ~14 px of width, so
+     * percentages keep two decimals and large counts collapse to `k`; the exact
+     * value is always available in the per-city table.
+     */
+    /**
+     * Ten distinguishable hues for the city bars. The chart gives every city its
+     * own colour and the legend under it names them, so a reader can tell two
+     * cities apart without hovering. Beyond ten cities the palette wraps; the
+     * legend text still names each series, and the whole set is one order of
+     * magnitude smaller than any realistic LTE city count.
+     */
+    const CITY_COLOR_SLOTS = 10;
+
+    function cityColorAt(index) {
+      const slot = (((index % CITY_COLOR_SLOTS) + CITY_COLOR_SLOTS) % CITY_COLOR_SLOTS) + 1;
+      return `var(--kpiq-city-${slot})`;
+    }
+
+    function fmtCompact(value, kpi) {
+      const num = typeof value === 'number' ? value : Number(value);
+      if (!Number.isFinite(num)) return '';
+      const unit = String((kpi && kpi.unit) || '').trim();
+      if (unit === '%') return (Math.round(num * 1e4) / 1e2).toFixed(2);
+      const abs = Math.abs(num);
+      if (abs >= 10000) return `${(num / 1000).toFixed(abs >= 100000 ? 0 : 1)}k`;
+      if (abs >= 1000) return String(Math.round(num));
+      if (abs >= 10) return (Math.round(num * 10) / 10).toString();
+      if (abs >= 0.1) return (Math.round(num * 100) / 100).toString();
+      return (Math.round(num * 1000) / 1000).toString();
+    }
+
+    function TrendChart(props) {
+      const { board, values, cityColorOf } = props;
+      const padLeft = 56;
+      const padRight = 12;
+      const padTop = 26;
+      const padBottom = 26;
+
+      const dates = board.dates || [];
+      const series = values;
+      const flat = series.reduce((all, city) => all.concat(city.values), []).concat(board.overall ? board.overall.values : []);
+      const numbers = flat.filter((value) => typeof value === 'number' && Number.isFinite(value));
+      const worstCity = board.summary && board.summary.worst ? board.summary.worst.city : null;
+      const bestCity = board.summary && board.summary.best ? board.summary.best.city : null;
+
+      if (!numbers.length) {
+        return h('div', { className: 'dshkpiq-chart', style: { height: 120 } }, h('div', { className: 'dshkpiq-chartEmpty' }, '所选区间内没有数据'));
+      }
+
+      // One group of bars per day: one bar per city plus the city average. Both
+      // the group width and the bar width follow the number of series, so the
+      // value label above a bar keeps enough room to stay legible.
+      const barCount = series.length + (board.overall ? 1 : 0);
+      const groupWidth = Math.round(Math.min(190, Math.max(96, barCount * 34)));
+      const width = Math.max(640, padLeft + padRight + dates.length * groupWidth);
+      const height = 208;
+      const gap = 5;
+      const barWidth = Math.max(3, (groupWidth - gap * (barCount + 1)) / barCount);
+      // Below ~20 px a five-character label collides with its neighbour, so only
+      // the emphasised bars keep their label; every bar keeps a tooltip.
+      const showAllLabels = barWidth >= 20;
+
+      let low = numbers[0];
+      let high = numbers[0];
+      for (const value of numbers) {
+        if (value < low) low = value;
+        if (value > high) high = value;
+      }
+      if (low === high) {
+        const pad = Math.abs(low) > 0 ? Math.abs(low) * 0.05 : 1;
+        low -= pad;
+        high += pad;
+      } else {
+        const pad = (high - low) * 0.12;
+        low -= pad;
+        high += pad * 0.5;
+      }
+      // Bars read better when the axis does not start far below the data; the
+      // grid labels still state the real bounds, so nothing is implied to be zero.
+      if (low > 0 && low - (high - low) > 0) low = Math.max(0, low - (high - low));
+
+      const innerWidth = width - padLeft - padRight;
+      const innerHeight = height - padTop - padBottom;
+      const groupStep = dates.length ? innerWidth / dates.length : 0;
+      const yOf = (value) => padTop + innerHeight - ((value - low) / (high - low)) * innerHeight;
+
+      const gridLines = [0, 0.25, 0.5, 0.75, 1].map((fraction) => {
+        const y = padTop + innerHeight * fraction;
+        const value = high - (high - low) * fraction;
+        return h(
+          'g',
+          { key: `grid-${fraction}` },
+          h('line', { x1: padLeft, y1: y, x2: width - padRight, y2: y }),
+          h('text', { x: padLeft - 6, y: y + 3.5, textAnchor: 'end' }, fmtCompact(value, board)),
+        );
+      });
+
+      const barList = [];
+      const labelList = [];
+      dates.forEach((date, dayIndex) => {
+        const groupX = padLeft + dayIndex * groupStep;
+        const rows = series.map((city, cityIndex) => ({
+          label: city.city,
+          value: city.values[dayIndex],
+          // Each city keeps one colour across every day and every chart, so the
+          // legend under the chart is enough to read the whole picture.
+          color: cityColorOf ? cityColorOf(city.city) : cityColorAt(cityIndex),
+          className: city.city === worstCity ? 'dshkpiq-barWorst' : city.city === bestCity ? 'dshkpiq-barBest' : 'dshkpiq-bar',
+          emphasis: city.city === worstCity || city.city === bestCity,
+        }));
+        if (board.overall) {
+          rows.push({
+            label: board.overall.label || '均值',
+            value: board.overall.values[dayIndex],
+            color: 'var(--kpiq-amber)',
+            className: 'dshkpiq-barOverall',
+            emphasis: true,
+          });
+        }
+        rows.forEach((row, barIndex) => {
+          if (typeof row.value !== 'number' || !Number.isFinite(row.value)) return;
+          const x = groupX + gap + barIndex * (barWidth + gap);
+          const y = yOf(row.value);
+          const barHeight = Math.max(1, padTop + innerHeight - y);
+          barList.push(
+            h(
+              'rect',
+              {
+                key: `b-${dayIndex}-${row.label}`,
+                className: row.className,
+                fill: row.color,
+                x: x.toFixed(1),
+                y: y.toFixed(1),
+                width: barWidth.toFixed(1),
+                height: barHeight.toFixed(1),
+                rx: 1.5,
+              },
+              h('title', null, `${date} · ${row.label}：${fmtNumber(row.value, board)}${board.unit ? ` ${board.unit}` : ''}`),
+            ),
+          );
+          if (showAllLabels || row.emphasis) {
+            labelList.push(
+              h(
+                'text',
+                {
+                  key: `l-${dayIndex}-${row.label}`,
+                  className: `dshkpiq-barLabel${row.emphasis ? ' dshkpiq-barLabelStrong' : ''}`,
+                  x: (x + barWidth / 2).toFixed(1),
+                  y: (y - 3).toFixed(1),
+                  textAnchor: 'middle',
+                },
+                fmtCompact(row.value, board),
+              ),
+            );
+          }
+        });
+      });
+
+      // Every tick is labelled when they fit; otherwise fall back to first,
+      // middle and last so the axis never turns into a smear of text.
+      const tickEvery = groupStep >= 58 ? 1 : Math.ceil(58 / Math.max(1, groupStep));
+      const ticks = dates
+        .map((date, index) => ({ date, index }))
+        .filter((item) => item.index % tickEvery === 0 || item.index === dates.length - 1)
+        .map((item) =>
+          h(
+            'text',
+            {
+              key: `x-${item.index}`,
+              x: (padLeft + item.index * groupStep + groupWidth / 2).toFixed(1),
+              y: height - 8,
+              textAnchor: 'middle',
+            },
+            String(item.date).slice(5),
+          ),
+        );
+
+      return h(
+        'div',
+        { className: 'dshkpiq-chart' },
+        h(
+          'svg',
+          { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': `${board.name} 每日趋势柱状图` },
+          h('g', { className: 'dshkpiq-chartGrid' }, gridLines),
+          h('g', null, barList),
+          h('g', { className: 'dshkpiq-chartGrid' }, labelList, ticks),
+        ),
+      );
+    }
+
+    /**
+     * Re-reads a board under the opposite direction without re-querying. The KPI
+     * dictionary's `direction` cannot be trusted for ratio KPIs (RRC建立成功率 is
+     * stored as 'high', so a fall reads as an improvement), so the user has to be
+     * able to correct it. The server sends both readings per series — `trend` and
+     * `trend.flip` — which makes flipping arithmetic on data already in hand; a
+     * re-query would cost another full date-range scan.
+     */
+    function flipBoard(board) {
+      const direction = board.direction === 'low' ? 'high' : 'low';
+      const swap = (trend) => {
+        // `flip` is always present on a fresh response; falling back to the trend
+        // itself keeps a board loaded from an older payload renderable instead of
+        // crashing on the first click.
+        const target = trend.flip || trend;
+        return {
+          ...trend,
+          verdict: target.verdict,
+          confidence: target.confidence,
+          note: target.note,
+          flip: { verdict: trend.verdict, confidence: trend.confidence, note: trend.note },
+        };
+      };
+      const cities = board.cities.map((city) => ({ ...city, trend: swap(city.trend) }));
+      const badSign = direction === 'low' ? -1 : 1;
+      const scored = cities
+        .filter((city) => typeof city.trend.slopePct === 'number')
+        .map((city) => ({ city: city.city, score: city.trend.slopePct * badSign, verdict: city.trend.verdict }))
+        .sort((left, right) => right.score - left.score);
+      const worst = scored.length && scored[0].score > 0 && scored[0].verdict === 'worsening'
+        ? { city: scored[0].city, slopePct: scored[0].score }
+        : null;
+      const best = scored.length && scored[scored.length - 1].score < 0 && scored[scored.length - 1].verdict === 'improving'
+        ? { city: scored[scored.length - 1].city, slopePct: scored[scored.length - 1].score }
+        : null;
+      let worsening = 0;
+      let improving = 0;
+      let flat = 0;
+      let none = 0;
+      for (const city of cities) {
+        if (city.trend.verdict === 'worsening') worsening += 1;
+        else if (city.trend.verdict === 'improving') improving += 1;
+        else if (city.trend.confidence === 'none') none += 1;
+        else flat += 1;
+      }
+      return {
+        ...board,
+        direction,
+        overall: { ...board.overall, trend: swap(board.overall.trend) },
+        cities,
+        summary: { cities: cities.length, worsening, improving, flat, none, worst, best },
+      };
+    }
+
+    function DashboardTab(props) {
+      const { meta, kpis, onNotice, onError } = props;
+      const [draft, setDraftState] = useState(() => DASHBOARD_STATE.draft || { ...defaultDraft(), dimension: 'city', grain: 'day' });
+      const [sensitivity, setSensitivityState] = useState(DASHBOARD_STATE.sensitivity);
+      const [result, setResultState] = useState(DASHBOARD_STATE.result);
+      const [busy, setBusy] = useState(false);
+      const [cities, setCities] = useState([]);
+      const [expanded, setExpandedState] = useState(DASHBOARD_STATE.expanded);
+      const [flipped, setFlippedState] = useState(DASHBOARD_STATE.flipped);
+      const mounted = useRef(true);
+
+      // Every setter mirrors into the module-level cache so a tab switch keeps the
+      // filters and the rendered charts exactly as they were.
+      const setDraft = (next) =>
+        setDraftState((current) => {
+          const value = typeof next === 'function' ? next(current) : next;
+          DASHBOARD_STATE.draft = value;
+          return value;
+        });
+      const setSensitivity = (value) => {
+        DASHBOARD_STATE.sensitivity = value;
+        setSensitivityState(value);
+      };
+      const setResult = (value) => {
+        DASHBOARD_STATE.result = value;
+        setResultState(value);
+      };
+      const setExpanded = (next) =>
+        setExpandedState((current) => {
+          const value = typeof next === 'function' ? next(current) : next;
+          DASHBOARD_STATE.expanded = value;
+          return value;
+        });
+      const setFlipped = (next) =>
+        setFlippedState((current) => {
+          const value = typeof next === 'function' ? next(current) : next;
+          DASHBOARD_STATE.flipped = value;
+          return value;
+        });
+
+      const setField = (key, value) => setDraft((current) => ({ ...current, [key]: value }));
+
+      useEffect(() => {
+        mounted.current = true;
+        return () => {
+          mounted.current = false;
+        };
+      }, []);
+
+      // Seed the six board defaults by name. This runs before the auto-build
+      // effect below so the first visit charts those KPIs instead of an arbitrary
+      // slice of the dictionary.
+      useEffect(() => {
+        const enabled = (kpis || []).filter((kpi) => kpi.enabled);
+        if (!enabled.length) return;
+        const byName = new Map(enabled.map((kpi) => [kpi.name, kpi.id]));
+        const seeded = DASHBOARD_DEFAULT_KPIS.map((name) => byName.get(name)).filter((id) => id !== undefined);
+        setDraft((current) => {
+          if (current.kpiIds.length) return current;
+          const ids = seeded.length ? seeded : enabled.slice(0, 4).map((kpi) => kpi.id);
+          return { ...current, kpiIds: ids };
+        });
+      }, [kpis]);
+
+      useEffect(() => {
+        let cancelled = false;
+        (async () => {
+          try {
+            const query = `?from=${encodeURIComponent(draft.from)}&to=${encodeURIComponent(draft.to)}`;
+            const payload = await requestJson(`/cities${query}`);
+            if (!cancelled) setCities(payload.cities || []);
+          } catch (error) {
+            if (!cancelled) onError(error.message);
+          }
+        })();
+        return () => {
+          cancelled = true;
+        };
+      }, [draft.from, draft.to, onError]);
+
+      const run = async (override) => {
+        const source = override || draft;
+        if (!source.kpiIds.length) {
+          onError('请至少选择一个指标');
+          return;
+        }
+        setBusy(true);
+        onError(null);
+        try {
+          const payload = await postJson('/dashboard', {
+            filters: {
+              from: source.from,
+              to: source.to,
+              cities: source.cities,
+              subnets: source.subnets,
+              cells: source.cells,
+              bands: source.bands,
+            },
+            kpiIds: source.kpiIds,
+            sensitivity,
+          });
+          // Cache even when the tab was left mid-query: a 30 s board must not be
+          // thrown away because the user peeked at another tab while it ran.
+          DASHBOARD_STATE.result = payload;
+          if (mounted.current) {
+            setResultState(payload);
+            // A fresh result carries the dictionary direction again, so any manual
+            // flip from the previous run must not leak into it.
+            setFlipped({});
+          }
+        } catch (error) {
+          if (mounted.current) {
+            setResult(null);
+            onError(error.message);
+          }
+        } finally {
+          if (mounted.current) setBusy(false);
+        }
+      };
+
+      // First visit builds the board on its own: the whole point of a dashboard is
+      // that it is already there. It runs once per session, and only when no cached
+      // result exists, so returning to the tab never re-queries.
+      useEffect(() => {
+        if (DASHBOARD_STATE.autoRan || DASHBOARD_STATE.result) return;
+        const enabled = (kpis || []).filter((kpi) => kpi.enabled);
+        if (!enabled.length || !draft.kpiIds.length) return;
+        DASHBOARD_STATE.autoRan = true;
+        run();
+        // Intentionally keyed on the seeded selection and the dictionary only.
+      }, [kpis, draft.kpiIds.length]);
+
+      const activeKpis = (kpis || []).filter((kpi) => kpi.enabled);
+      // Direction overrides are applied here, not on the server, so toggling one
+      // costs nothing: the flip leg of every trend is already in the response.
+      const boards = (result ? result.boards || [] : []).map((board) => (flipped[board.id] ? flipBoard(board) : board));
+      // A city must keep the same colour on every chart of the whole board, not
+      // just within one chart, otherwise reading three cities across six charts
+      // means re-learning the palette six times. The union of every board's city
+      // list, stably sorted, gives one global slot per city.
+      const citySlots = new Map();
+      for (const board of boards) {
+        for (const city of board.cities || []) {
+          if (!citySlots.has(city.city)) citySlots.set(city.city, citySlots.size);
+        }
+      }
+      const cityColorOf = (city) => cityColorAt(citySlots.has(city) ? citySlots.get(city) : 0);
+      const totals = boards.reduce(
+        (sum, board) => ({
+          worsening: sum.worsening + board.summary.worsening,
+          improving: sum.improving + board.summary.improving,
+          flat: sum.flat + board.summary.flat,
+          none: sum.none + board.summary.none,
+        }),
+        { worsening: 0, improving: 0, flat: 0, none: 0 },
+      );
+
+      return h(
+        'div',
+        { className: 'dshkpiq-pane' },
+        h(
+          'div',
+          { className: 'dshkpiq-panel' },
+          h('div', { className: 'dshkpiq-panelHead' }, h('span', null, '趋势看板范围')),
+          h(
+            'div',
+            { className: 'dshkpiq-panelBody' },
+            h(
+              'div',
+              { className: 'dshkpiq-boardFilters' },
+              h(MultiSelect, {
+                label: '地市',
+                options: cities,
+                value: draft.cities,
+                onChange: (value) => setField('cities', value),
+                placeholder: '全部地市',
+                searchable: true,
+                hint: '输入地市名筛选',
+                bulk: true,
+              }),
+              h(
+                'div',
+                { className: 'dshkpiq-field' },
+                h('span', { className: 'dshkpiq-label' }, '开始日期'),
+                h('input', { className: 'dshkpiq-input', type: 'date', value: draft.from, onChange: (event) => setField('from', event.target.value) }),
+              ),
+              h(
+                'div',
+                { className: 'dshkpiq-field' },
+                h('span', { className: 'dshkpiq-label' }, '结束日期'),
+                h('input', { className: 'dshkpiq-input', type: 'date', value: draft.to, onChange: (event) => setField('to', event.target.value) }),
+              ),
+            ),
+            h(
+              'div',
+              { style: { marginTop: 12 } },
+              h(MultiSelect, {
+                label: `指标（已选 ${draft.kpiIds.length} / 共 ${activeKpis.length}）`,
+                options: activeKpis.map((kpi) => kpi.name),
+                value: draft.kpiIds.map((id) => (kpis.find((kpi) => kpi.id === id) || {}).name).filter(Boolean),
+                onChange: (names) => {
+                  const byName = new Map(activeKpis.map((kpi) => [kpi.name, kpi.id]));
+                  setField('kpiIds', names.map((name) => byName.get(name)).filter((id) => id !== undefined));
+                },
+                placeholder: '选择一个或多个指标',
+                searchable: true,
+                hint: '输入指标名筛选',
+                bulk: true,
+              }),
+            ),
+            h(
+              'div',
+              { className: 'dshkpiq-actions', style: { marginTop: 12 } },
+              h(
+                'div',
+                { className: 'dshkpiq-field' },
+                h('span', { className: 'dshkpiq-label' }, '趋势敏感度'),
+                h(
+                  'div',
+                  { className: 'dshkpiq-sens', role: 'group', 'aria-label': '趋势敏感度' },
+                  SENSITIVITY_OPTIONS.map((option) =>
+                    h(
+                      'button',
+                      {
+                        key: option.id,
+                        type: 'button',
+                        className: `dshkpiq-sensBtn${sensitivity === option.id ? ' dshkpiq-sensBtnActive' : ''}`,
+                        'aria-pressed': sensitivity === option.id ? 'true' : 'false',
+                        onClick: () => setSensitivity(option.id),
+                      },
+                      option.label,
+                    ),
+                  ),
+                ),
+              ),
+              h('button', { className: 'dshkpiq-btn dshkpiq-btnPrimary', onClick: () => run(), disabled: busy }, busy ? '查询中…' : '生成看板'),
+              h(
+                'span',
+                { className: 'dshkpiq-dim' },
+                '每个指标一张图：每天一组柱子，每个地市一种颜色（颜色与地市的对应关系列在图下方），琥珀色是各地市均值，红框/绿框标出恶化最快与改善最好的地市，柱顶数字是当天指标值。按天读 _DAY 汇总表。',
+              ),
+            ),
+          ),
+        ),
+        result
+          ? h(
+              'div',
+              { className: 'dshkpiq-panel' },
+              h(
+                'div',
+                { className: 'dshkpiq-panelHead' },
+                h('span', null, `趋势看板（${boards.length} 个指标 · ${result.dates.length} 天 · 耗时 ${result.elapsedMs ?? 0} ms）`),
+                h(
+                  'div',
+                  { className: 'dshkpiq-boardSummary' },
+                  h('span', { className: 'dshkpiq-pill dshkpiq-pillBad' }, `恶化 ${totals.worsening}`),
+                  h('span', { className: 'dshkpiq-pill dshkpiq-pillGood' }, `改善 ${totals.improving}`),
+                  h('span', { className: 'dshkpiq-pill' }, `平稳 ${totals.flat}`),
+                  totals.none ? h('span', { className: 'dshkpiq-pill' }, `数据不足 ${totals.none}`) : null,
+                ),
+              ),
+              h(
+                'div',
+                { className: 'dshkpiq-panelBody' },
+                boards.length
+                  ? h(
+                      'div',
+                      { className: 'dshkpiq-boardGrid' },
+                      boards.map((board) =>
+                        h(
+                          'div',
+                          {
+                            key: `board-${board.id}`,
+                            className: `dshkpiq-board ${BOARD_CLASS[board.overall.trend.verdict] || ''}`.trim(),
+                          },
+                          h(
+                            'div',
+                            { className: 'dshkpiq-boardHead' },
+                            h(
+                              'div',
+                              null,
+                              h(
+                                'div',
+                                { className: 'dshkpiq-boardTitle' },
+                                board.name,
+                                board.unit ? h('span', { className: 'dshkpiq-boardUnit' }, ` ${board.unit}`) : null,
+                              ),
+                              h(
+                                'button',
+                                {
+                                  type: 'button',
+                                  className: 'dshkpiq-pill dshkpiq-dirBtn',
+                                  title: '切换「好」的方向：字典里的方向可以按指标改正，改完立刻重算趋势，不需要重新查询数据库',
+                                  'aria-pressed': board.direction === 'low' ? 'true' : 'false',
+                                  onClick: () => setFlipped((current) => ({ ...current, [board.id]: !current[board.id] })),
+                                },
+                                board.direction === 'low' ? '越低越好' : '越高越差',
+                                board.declaredDirection && board.declaredDirection !== board.direction ? ' · 已改' : '',
+                              ),
+                            ),
+                            h(
+                              'span',
+                              { className: `dshkpiq-verdict ${VERDICT_CLASS[board.overall.trend.verdict] || ''}`.trim() },
+                              VERDICT_TEXT[board.overall.trend.verdict],
+                            ),
+                          ),
+                          h(TrendChart, { board, values: board.cities, cityColorOf }),
+                          h(
+                            'div',
+                            { className: 'dshkpiq-legend' },
+                            h('span', { className: 'dshkpiq-legendLabel' }, '图例'),
+                            board.cities.map((city) =>
+                              h(
+                                'span',
+                                { key: `legend-${city.city}`, className: 'dshkpiq-legendItem' },
+                                h('span', { className: 'dshkpiq-legendSwatch', style: { background: cityColorOf(city.city) } }),
+                                city.city,
+                              ),
+                            ),
+                            h('span', { className: 'dshkpiq-legendItem' }, h('span', { className: 'dshkpiq-swatch', style: { color: 'var(--kpiq-amber)' } }), '各地市均值'),
+                            board.summary.worst
+                              ? h(
+                                  'span',
+                                  { className: 'dshkpiq-legendItem' },
+                                  h('span', { className: 'dshkpiq-swatch', style: { color: 'var(--kpiq-bad)' } }),
+                                  `红框 = 恶化最快：${board.summary.worst.city}`,
+                                )
+                              : null,
+                            board.summary.best
+                              ? h(
+                                  'span',
+                                  { className: 'dshkpiq-legendItem' },
+                                  h('span', { className: 'dshkpiq-swatch', style: { color: 'var(--kpiq-good)' } }),
+                                  `绿框 = 改善最好：${board.summary.best.city}`,
+                                )
+                              : null,
+                          ),
+                          h(
+                            'div',
+                            { className: 'dshkpiq-boardSummary' },
+                            h('span', { className: 'dshkpiq-pill dshkpiq-pillBad' }, `恶化 ${board.summary.worsening}`),
+                            h('span', { className: 'dshkpiq-pill dshkpiq-pillGood' }, `改善 ${board.summary.improving}`),
+                            h('span', { className: 'dshkpiq-pill' }, `平稳 ${board.summary.flat}`),
+                            h('span', { className: 'dshkpiq-pill' }, `地市 ${board.summary.cities}`),
+                          ),
+                          h('div', { className: 'dshkpiq-boardFoot' }, board.overall.trend.note),
+                          h(
+                            'button',
+                            {
+                              className: 'dshkpiq-btn',
+                              type: 'button',
+                              onClick: () => setExpanded((current) => ({ ...current, [board.id]: !current[board.id] })),
+                            },
+                            expanded[board.id] ? '收起地市明细' : '查看地市明细',
+                          ),
+                          expanded[board.id]
+                            ? h(
+                                'div',
+                                { className: 'dshkpiq-tableWrap', style: { maxHeight: '32vh' } },
+                                h(
+                                  'table',
+                                  { className: 'dshkpiq-table' },
+                                  h(
+                                    'thead',
+                                    null,
+                                    h(
+                                      'tr',
+                                      null,
+                                      h('th', { className: 'dshkpiq-key' }, '地市'),
+                                      h('th', null, '最新'),
+                                      h('th', null, '首末变化'),
+                                      h('th', null, '斜率/天'),
+                                      h('th', { className: 'dshkpiq-key' }, '趋势'),
+                                      h('th', { className: 'dshkpiq-key' }, '说明'),
+                                    ),
+                                  ),
+                                  h(
+                                    'tbody',
+                                    null,
+                                    board.cities.map((city) =>
+                                      h(
+                                        'tr',
+                                        { key: `city-${board.id}-${city.city}` },
+                                        h('td', { className: 'dshkpiq-key' }, city.city),
+                                        h('td', null, city.trend.last ? fmtNumber(city.trend.last.value, board) : '—'),
+                                        h('td', null, city.trend.totalPct === null ? '—' : `${city.trend.totalPct > 0 ? '+' : ''}${city.trend.totalPct.toFixed(2)}%`),
+                                        h('td', null, city.trend.slopePct === null ? '—' : `${city.trend.slopePct > 0 ? '+' : ''}${city.trend.slopePct.toFixed(2)}%`),
+                                        h('td', { className: 'dshkpiq-key' }, `${VERDICT_TEXT[city.trend.verdict]} · ${CONFIDENCE_TEXT[city.trend.confidence]}`),
+                                        h('td', { className: 'dshkpiq-key', title: city.trend.note }, city.trend.note),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              )
+                            : null,
+                        ),
+                      ),
+                    )
+                  : h('div', { className: 'dshkpiq-empty' }, '尚未生成看板。选择地市、日期与指标后点「生成看板」。'),
+                result.warnings && result.warnings.length
+                  ? h(
+                      'div',
+                      { className: 'dshkpiq-dim', style: { marginTop: 12 } },
+                      `提示：${result.warnings.join('；')}`,
+                    )
+                  : null,
+                result.availability && result.availability.length
+                  ? h(
+                      'div',
+                      { className: 'dshkpiq-dim', style: { marginTop: 8 } },
+                      `数据可用区间：${result.availability.map((item) => `${item.table} ${item.min || '—'} ~ ${item.max || '—'}`).join('；')}`,
+                    )
+                  : null,
+              ),
+            )
+          : h(
+              'div',
+              { className: 'dshkpiq-panel' },
+              h(
+                'div',
+                { className: 'dshkpiq-panelBody' },
+                h('div', { className: 'dshkpiq-empty' }, '尚未生成看板。选择地市、日期与指标后点「生成看板」。'),
+              ),
+            ),
+      );
+    }
+
     /* ------------------------------------------------------------ analysis tab */
 
     function AnalysisTab(props) {
@@ -3957,9 +4920,11 @@ window.__ModuleLoader__.load({
                   ? h(KpiTab, { kpis, domains, reload, onNotice: notify, onError: fail })
                   : tab === 'counter'
                     ? h(CounterTab, { onNotice: notify, onError: fail })
-                    : tab === 'sql'
-                      ? h(SqlTab, { onNotice: notify, onError: fail })
-                      : h(AnalysisTab, { meta, kpis, onNotice: notify, onError: fail }),
+                    : tab === 'dashboard'
+                      ? h(DashboardTab, { meta, kpis, onNotice: notify, onError: fail })
+                      : tab === 'sql'
+                        ? h(SqlTab, { onNotice: notify, onError: fail })
+                        : h(AnalysisTab, { meta, kpis, onNotice: notify, onError: fail }),
         ),
         settingsOpen
           ? h(SettingsModal, {
