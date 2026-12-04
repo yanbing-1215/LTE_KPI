@@ -66,7 +66,16 @@ import { fileURLToPath } from 'node:url';
 
 import { MetadataStore } from './lib/db.js';
 import { RunRegistry, executeQuery } from './lib/odbc.js';
-import { BANDS, FAMILIES, GRAINS, MAX_CELLS, MAX_EXPORT_ROWS, DIMENSION_LABEL, bucketsPerDay } from './lib/catalog.js';
+import {
+  BANDS,
+  FAMILIES,
+  GRAINS,
+  MAX_CELLS,
+  MAX_EXPORT_ROWS,
+  DIMENSION_LABEL,
+  VECTOR_FAMILIES,
+  bucketsPerDay,
+} from './lib/catalog.js';
 import {
   buildQuery,
   buildAvailabilityQuery,
@@ -121,17 +130,31 @@ const DEFAULT_SETTINGS = Object.freeze({
 });
 
 /**
- * Seed table keys -> counter family. The three source tables are exactly the
- * three families, so the mapping is total and needs no guessing.
+ * Seed table keys -> counter family.
+ *
+ * The historical seed files use short keys (`fdd_plain`) while an imported sheet
+ * usually carries the physical table (`dc.DC_E_ERBS_ENODEBFUNCTION_RAW`), so both
+ * spellings have to resolve. The entries are derived from the catalogue: a new
+ * physical family is enough, no list here to keep in sync.
  */
-const FAMILY_BY_TABLE_KEY = Object.freeze({
-  fdd_plain: 'plain',
-  fdd_vector: 'vector',
-  fdd_relation: 'relation',
-  'dc.dc_e_erbs_eutrancellfdd_raw': 'plain',
-  'dc.dc_e_erbs_eutrancellfdd_v': 'vector',
-  'dc.dc_e_erbs_eutrancellrelation_raw': 'relation',
-});
+const FAMILY_BY_TABLE_KEY = (() => {
+  const map = {
+    fdd_plain: 'plain',
+    fdd_vector: 'vector',
+    fdd_relation: 'relation',
+    // The historical seed uses this spelling for the FDD detail table.
+    'dc.dc_e_erbs_eutrancellfdd_v': 'vector',
+  };
+  for (const [id, family] of Object.entries(FAMILIES)) {
+    for (const table of [family.day, family.raw]) {
+      if (!table) continue;
+      const lower = String(table).toLowerCase();
+      map[lower] = id;
+      map[lower.replace(/^dc\./, '')] = id;
+    }
+  }
+  return Object.freeze(map);
+})();
 
 export const name = PLUGIN_ID;
 export const inject = ['webServer'];
@@ -793,7 +816,14 @@ export function apply(ctx, config = {}) {
       dimensions: Object.entries(DIMENSION_LABEL).map(([id, label]) => ({ id, label })),
       bands: BANDS,
       domains: DOMAINS,
-      families: Object.entries(FAMILIES).map(([id, family]) => ({ id, label: family.label })),
+      families: Object.entries(FAMILIES).map(([id, family]) => ({
+        id,
+        label: family.label,
+        // The counter page uses this to grey out a "按小区" option that the
+        // family cannot answer.
+        cell: family.cell !== false,
+        vector: VECTOR_FAMILIES.has(id),
+      })),
       limits: { maxCells: MAX_CELLS, maxExportRows: MAX_EXPORT_ROWS, pageSize: settings.pageSize },
     });
   }
@@ -1252,8 +1282,28 @@ export function apply(ctx, config = {}) {
     const store_ = await ready();
     const name = cellText(body.name);
     if (!name) throw httpError(400, '计数器名称不能为空', 'BAD_REQUEST');
+    // A counter name is the only handle the KPI engine has: expressions are
+    // parsed by name, so a typo or a stray space silently produces a KPI that
+    // resolves to null. The import path already enforces this shape.
+    if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(name)) {
+      throw httpError(400, '计数器名称只能用字母开头的字母、数字与下划线（例如 pmRrcConnEstabAtt）', 'BAD_REQUEST');
+    }
     const existing = store_.getCounterByName(name);
-    if (existing && body.id === undefined) {
+    const declaredFamily = cellText(body.family);
+    if (existing) {
+      // Same name, different physical family: the dictionary lookup is by name
+      // alone, so keeping both would make every KPI that references it
+      // ambiguous. Refuse instead of quietly rewriting the other row.
+      if (declaredFamily && declaredFamily !== existing.family) {
+        throw httpError(
+          409,
+          `计数器 ${name} 已登记在「${FAMILIES[existing.family]?.label || existing.family}」表族，同名计数器不能跨族重复登记`,
+          'CONFLICT',
+        );
+      }
+      // The name is the unique handle, so an existing row is always an edit —
+      // whether or not the caller knew its id. Reporting created:false lets the
+      // UI say 已更新 instead of pretending a second row appeared.
       const updated = store_.updateCounter(existing.id, {
         cnLabel: cellText(body.cnLabel) || existing.cnLabel,
         isVector: body.isVector === true || existing.isVector,
@@ -1264,12 +1314,17 @@ export function apply(ctx, config = {}) {
       sendJson(res, 200, { ok: true, counter: updated, created: false });
       return;
     }
+    const family = Object.hasOwn(FAMILIES, declaredFamily) ? declaredFamily : 'plain';
+    // The 表名 column only breaks ties for a hand-entered sheet; a manual add
+    // knows its family, so point the row at that family's DAY table and the
+    // name→family reverse lookup keeps working.
+    const tableKey = cellText(body.tableKey) || FAMILIES[family].day;
     const counter = store_.upsertCounter({
-      tableKey: cellText(body.tableKey) || 'fdd_plain',
+      tableKey,
       name,
       cnLabel: cellText(body.cnLabel),
       dataType: cellText(body.dataType),
-      family: cellText(body.family) || 'plain',
+      family,
       isVector: body.isVector === true,
       agg: cellText(body.agg) || 'sum',
       enabled: body.enabled !== false,
@@ -1324,13 +1379,20 @@ export function apply(ctx, config = {}) {
       const labelIndex = headerIndex(header, ['中文名', 'cnlabel', 'label']);
       const aggIndex = headerIndex(header, ['timeaggregation', '时间聚合', '聚合', 'agg']);
       const enabledIndex = headerIndex(header, ['启用', 'enabled', 'enable']);
+      // Optional in older sheets: the exported dictionary carries them, and a
+      // hand-made sheet uses them to say "this counter is a vector one" without
+      // spelling the physical table.
+      const familyIndex = headerIndex(header, ['族', 'family']);
+      const vectorIndex = headerIndex(header, ['向量型', 'isvector', 'vector']);
       if (nameIndex < 0) throw httpError(400, '导入文件缺少「字段」列', 'BAD_REQUEST');
       list = rows.slice(1).map((row) => ({
         name: cellText(row[nameIndex]),
         tableKey: tableIndex >= 0 ? cellText(row[tableIndex]) : '',
         dataType: typeIndex >= 0 ? cellText(row[typeIndex]) : '',
         cnLabel: labelIndex >= 0 ? cellText(row[labelIndex]) : '',
+        family: familyIndex >= 0 ? cellText(row[familyIndex]) : '',
         agg: aggIndex >= 0 ? cellText(row[aggIndex]) : '',
+        isVector: vectorIndex >= 0 ? /^(是|yes|true|1)$/i.test(cellText(row[vectorIndex])) : undefined,
         // Honour the 启用 column when the file has one (an exported dictionary
         // round-trips): 否/0/false means disabled, anything else keeps it on.
         enabled: enabledIndex >= 0 ? !/^(否|no|false|0)$/i.test(cellText(row[enabledIndex])) : undefined,
@@ -1341,16 +1403,23 @@ export function apply(ctx, config = {}) {
       const name = cellText(entry.name);
       if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(name)) continue;
       const tableKey = cellText(entry.tableKey);
-      // The three source tables map 1:1 onto the three families; the seed uses
-      // exactly these keys, so reuse them instead of guessing from a column name.
-      const family = FAMILY_BY_TABLE_KEY[tableKey.toLowerCase()] ?? (['plain', 'vector', 'relation'].includes(entry.family) ? entry.family : 'plain');
+      // Three sources, in priority order: the explicit 族 column, then the
+      // physical table name, then the plain family. Matching the table is what
+      // makes a sheet exported from another database work unchanged.
+      const declaredFamily = cellText(entry.family).trim();
+      const byTable = FAMILY_BY_TABLE_KEY[tableKey.toLowerCase()] ?? null;
+      const family = Object.hasOwn(FAMILIES, declaredFamily)
+        ? declaredFamily
+        : byTable ?? 'plain';
       prepared.push({
-        tableKey: tableKey || 'fdd_plain',
+        tableKey: tableKey || FAMILIES[family].day.toLowerCase(),
         name,
         cnLabel: cellText(entry.cnLabel),
         dataType: cellText(entry.dataType),
         family,
-        isVector: entry.isVector === true || family === 'vector',
+        // A 向量型 column is accepted as a hint, but the family is authoritative:
+        // a bin only exists in the tables that really have DCVECTOR_INDEX.
+        isVector: VECTOR_FAMILIES.has(family) || entry.isVector === true,
         // A missing column leaves the decision to the store, which knows the
         // Counter.xlsx defaults for the eight MAX / two MIN counters.
         agg: cellText(entry.agg) || undefined,
@@ -1413,8 +1482,8 @@ export function apply(ctx, config = {}) {
   async function handleCounterScan(req, res) {
     if (!allowsNodeRequest(req)) throw httpError(403, 'forbidden', 'FORBIDDEN');
     const body = await readJsonBody(req);
-    const family = ['plain', 'vector', 'relation'].includes(body.family) ? body.family : 'plain';
-    const table = family === 'vector' ? FAMILIES.vector.day : family === 'relation' ? FAMILIES.relation.day : FAMILIES.plain.day;
+    const family = Object.hasOwn(FAMILIES, body.family) ? body.family : 'plain';
+    const table = FAMILIES[family].day;
     // NOTE: every VIEW appears TWICE in SYS.SYSTABLE with distinct table_id (the
     // live catalog row and its shadow), and BOTH declare the identical column set.
     // Joining on table_name alone therefore yields every column twice — the FDD

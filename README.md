@@ -9,14 +9,38 @@
 | 查询 | 按 城市 / 子网 / 小区 / 频段 过滤，按 地市 / 基站 / 小区 聚合，时间维度可选 天 / 多小时汇总 / 小时 / 15 分钟汇总 / 15 分钟，小时与 15 分钟可多选；结果服务端分页，可导出 CSV / XLSX |
 | 模板 | 分组 → 模板 两级树；保存当前查询为模板、导入导出模板 JSON |
 | 指标 | KPI 定义管理：名称、单位、表达式、业务域、方向、预警/严重阈值；表达式实时校验 |
-| 计数器 | 计数器字典：767 个默认计数器，可搜索、启用/停用、新增、Excel 导入导出、扫描数据库列生成候选 |
+| 计数器 | 计数器字典：7 个物理表族、1000+ 个计数器，可搜索、按族筛选、启用/停用、新增、Excel 导入导出、扫描数据库列生成候选 |
 | 分析 | 环比 / 同比异常分析，六类业务域（接入/掉线/掉话/切换/负荷/干扰）按列过滤，输出异常清单和汇总 |
 | 看板 | 各地市连续多日的多指标趋势柱状图：日期范围与指标自选，每个指标一张 SVG 分组柱状图（一个地市一种颜色、图例列出「颜色 → 地市」，琥珀柱=各地市均值，红框/绿框=恶化最快/改善最好，柱顶标数值），并逐指标给出恶化 / 改善 / 平稳判定与依据 |
 | SQL | 自由 SQL 控制台：选 DSN、测试连接、执行单条只读语句、结果表格带行号、导出 CSV / JSON、复制为制表符表格；执行中可「停止」真杀数据库会话 |
 
 ## 设计要点
 
-**跨族查询。** 数据库里三张表的计数器集合互不重叠：`DC_E_ERBS_EUTRANCELLFDD` 有 1306 个 pm 列，`DC_E_ERBS_EUTRANCELLFDD_V` 有 452 个（向量型，靠 `DCVECTOR_INDEX` 区分 QCI/桶），`DC_E_ERBS_EUTRANCELLRELATION` 是邻区级。同一个模板里混选不同族的指标是常态，所以查询生成器按族拆成 2–3 个子查询，再用 `FULL OUTER JOIN` 在（时间键, `EUtranCellFDD`）上对齐；只涉及一个族时退化成单表查询。
+**跨族查询。** 数据库里三张表的计数器集合互不重叠：`DC_E_ERBS_EUTRANCELLFDD` 有 1306 个 pm 列，`DC_E_ERBS_EUTRANCELLFDD_V` 有 452 个（向量型，靠 `DCVECTOR_INDEX` 区分 QCI/桶），`DC_E_ERBS_EUTRANCELLRELATION` 是邻区级。同一个模板里混选不同族的指标是常态，所以查询生成器按族拆成 2–3 个子查询，再用 `FULL OUTER JOIN` 在（时间键, `EUtranCellFDD`）上对齐；只涉及一个族时退化成单表查询。后来按 `新增加计数器表.csv` 又接入四个族（见下文「新增的四个表族」），族总数 7，参与合并的子查询最多 7 条。
+
+**新增的四个表族（`events` / `eventsVector` / `enodebFunction` / `ueMeas`）。** 44 个计数器原本一个都不在旧三族里，所以不是往字典加行，而是新增物理表族：
+
+| 族 id | 中文名 | `_DAY` / `_RAW` | 小区列 | 向量列 | 数据截至 |
+| --- | --- | --- | --- | --- | --- |
+| `events` | 事件 | `DC_E_ERBS_EVENTS_EUTRANCELLFDD_{DAY,RAW}` | 有 | 无 | 2026-07-01 |
+| `eventsVector` | 事件向量 | `DC_E_ERBS_EVENTS_EUTRANCELLFDD_V_{DAY,RAW}` | 有 | 有 | 2026-07-01 |
+| `enodebFunction` | 基站级 | `DC_E_ERBS_ENODEBFUNCTION_{DAY,RAW}` | **无** | 无 | 2026-12-03 |
+| `ueMeas` | 测量控制 | `DC_E_ERBS_PMUEMEASCONTROL_V_{DAY,RAW}` | 有 | 有 | 2026-12-03 |
+
+- 向量族不再靠 `family === 'vector'` 判断，改为 `lib/catalog.js` 导出的 `VECTOR_FAMILIES`（由 `hasVectorIndex` 派生），`lib/kpi.js`、`lib/db.js` 都走这个集合，否则 `eventsVector`/`ueMeas` 的 bin 逻辑会静默失效。
+- `DC_E_ERBS_ENODEBFUNCTION_*` 没有 `EUtranCellFDD`（只有 `ERBS`/`SN`/`ENODEBFUNCTION`），所以该族只能在**地市 / 基站**维度聚合，也不能用小区或频段筛选。`CELL_LESS_FAMILIES` 由 `FAMILIES[family].cell === false` 派生，`lib/sqlgen.js` 的 `keyExpression`、`buildFilters`、`bandClause` 都会在生成 SQL 之前抛 `SqlBuildError`，`prepare()` 再翻译成 `400 BAD_FILTER`：「「基站级」表的计数器是按基站汇总的，没有小区列：不能按小区统计，也不能用小区或频段筛选。请把统计维度改成地市或基站，并清空小区筛选与频段筛选。」——避免用户拿到 `Column 'EUtranCellFDD' not found (-143)`。
+- `pmLicConnectedUsersMax` 是峰值型，已按实测（全网一天 `sum` = 45,227,333 vs `max` = 1,290）加入 `lib/db.js` 的 `AGG_BY_NAME` 白名单，字典里记 `agg = max`。
+- 导入 CSV 时「族」「向量型」两列现在会被识别：族按「列里写的族 id → 表名反查 → 退回 plain」三级判定，`tableKey` 缺省取该族的 `_DAY` 表名。
+- **`events` 与 `eventsVector` 的数据止于 2026-07-01**（`DC_E_ERBS_EVENTS_*` 两张表都是 0 行更新）。这 36 个计数器在默认的最近 7 天窗口里查不到任何数——是数据源停更，不是插件缺陷；要验证它们请把日期范围调到 2026-07 之前。
+- 成本实测（无锡、按地市按天、6/7 天窗口）：单族查询 0.2–2.9 秒；五族混合一条 SQL 10.1 秒；`buildAvailabilityQuery` 从 3 族扩到 7 族后 6.9 秒（原来约 5 秒）。新增族不会把查询拖垮。
+
+**手动新增计数器。** 计数器页签工具栏第一个按钮「新增计数器」打开表单：名称、中文说明、表族、数据类型、聚合方式、向量型、启用、备注。三条规则值得记住：
+
+- **名字是唯一句柄。** 字典按名字查（`name = ? collate nocase`，不区分表），所以同名保存一律视为**编辑**（返回 `created:false`），不会新建第二行；只有名字不存在才走新增（返回 `created:true`）。名称限定 `^[A-Za-z][A-Za-z0-9_]*$`，非法时 400 并给出示例 `pmRrcConnEstabAtt`。
+- **同名不能跨族。** 如果 `pmXxx` 已登记在「向量」族，再提交到「常规」族会返回 `409 CONFLICT`「计数器 pmXxx 已登记在「向量」表族，同名计数器不能跨族重复登记」。跨族同名会让所有引用它的 KPI 变成歧义（一个名字指两张表的列），所以宁可拒绝。
+- **表名由族推导，不让用户填。** `tableKey` 取该族的 `_DAY` 表（如 `plain` → `dc.DC_E_ERBS_EUTRANCELLFDD_DAY`，`ueMeas` → `dc.DC_E_ERBS_PMUEMEASCONTROL_V_DAY`）。向量族自动勾上「向量型」且不可取消——`isVector` 由 `VECTOR_FAMILIES` 决定，手改会和 bin 逻辑打架。选到没有小区列的族（「基站级」）时表单会提示该族只能按地市/基站聚合。
+
+新建的计数器立刻可用于指标表达式（`/kpi/validate` 会把它解析成 `pmXxx/max/pmXxx`），不需要重载。表格每行末尾的「删除」直接调用 `/counter/delete`，删除前会 `confirm`。
 
 **只下推求和/取极值，不把表达式下推。** KPI 表达式在内存里逐行求值，SQL 只负责把依赖计数器按分组聚合。把 `succ/att` 下推到 SQL 会得到「各小区比值的平均值」，换维度后无法再聚合，这是刻意的取舍。
 
@@ -67,7 +91,7 @@ lib/kpi.js          KPI 解析：依赖计数器、向量序号（含同名计�
 lib/sqlgen.js       跨族 SQL 生成、分页、计数
 lib/trend.js        看板趋势判定：最小二乘斜率 + R² + 前后半段一致性
 lib/sqlconsole.js   SQL 页签：单语句/只读校验、DSN 枚举
-lib/catalog.js      族/粒度/频段映射、维度表达式
+lib/catalog.js      7 个表族（含小区/向量能力标记）、粒度、频段映射、维度表达式
 lib/odbc.js         PowerShell 子进程桥、运行登记与取消
 lib/db.js           node:sqlite 元数据库
 lib/report.js       CSV / XLSX 导出组装
@@ -103,6 +127,7 @@ seed/kpis.json      19 个默认指标（六类业务域）
 - 小区选择 ≤ 2000 个，单页 500 行，单次导出 ≤ 500000 行；超过 50000 行走后台任务下载。
 - 默认只启用 `Counter.xlsx` 里的计数器；其余列可在计数器页搜索后手动启用。
 - 邻区（RELATION）族不在查询页暴露，保留给分析模块的后续版本做 TOP-N 邻区分析。
+- `events` / `eventsVector` 两族的数据止于 2026-07-01，这 36 个计数器在近期窗口查不到数（数据源停更）。
 - 「上行干扰参考值(未标定)」的单位无法从数据库确认（`SYS.SYSCOLUMN.remarks` 对 pm 计数器全为 NULL，也没有计数器字典表），所以命名为参考值、单位标「相对值」，不要当作 dBm 使用。内置公式为 `10*Log10((sum(pmRadioRecInterferencePwrPrb1)+…+sum(pmRadioRecInterferencePwrPrb100))/3600/1000*40/100/count(DISTINCT EUtranCellFDD)/count(DISTINCT hour_id))-132.453`，结果落在 -105 ~ -121 区间，物理量级像 dBm，但常数 -132.453 的来源仍无法从库内确认，因此单位保持「未标定」。
 
 ## 分组列表达式（count(DISTINCT …)）

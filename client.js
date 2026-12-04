@@ -51,7 +51,15 @@ window.__ModuleLoader__.load({
       interference: '干扰',
       other: '其他',
     };
-    const FAMILY_LABELS = { plain: '普通', vector: '向量型', relation: '邻区型' };
+    const FAMILY_LABELS = {
+      plain: '普通',
+      vector: '向量型',
+      relation: '邻区型',
+      events: '事件',
+      eventsVector: '事件向量',
+      enodebFunction: '基站级',
+      ueMeas: '测量控制',
+    };
     // What the store does when it rolls this counter up. A MAX counter must never
     // be summed, or a city-level peak becomes the sum of 17k cell peaks.
     const AGG_LABELS = { sum: '求和 SUM', max: '取最大 MAX', min: '取最小 MIN' };
@@ -3010,8 +3018,188 @@ window.__ModuleLoader__.load({
 
     /* ----------------------------------------------------------- counter tab */
 
+    /**
+     * Manual counter entry. Everything the KPI engine needs to resolve a name is
+     * one row: name + physical family (which picks the table) + aggregation.
+     * The form deliberately does not expose 表名: the family already decides the
+     * DAY/RAW tables, and a free-text table name is the one field that could
+     * point the row at a table that does not hold the column.
+     */
+    function CounterFormModal({ familyOptions, onClose, onSaved, onError }) {
+      const [form, setForm] = useState({
+        name: '',
+        cnLabel: '',
+        family: (familyOptions[0] && familyOptions[0].id) || 'plain',
+        dataType: '',
+        agg: 'sum',
+        isVector: false,
+        enabled: true,
+        note: '',
+      });
+      const [busy, setBusy] = useState(false);
+      const [localError, setLocalError] = useState(null);
+
+      const selectedFamily = familyOptions.find((entry) => entry.id === form.family) || {};
+      const vectorFamily = selectedFamily.vector === true;
+
+      const save = async () => {
+        const name = form.name.trim();
+        if (!name) {
+          setLocalError('计数器名称不能为空');
+          return;
+        }
+        if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(name)) {
+          setLocalError('名称只能用字母开头的字母、数字与下划线，例如 pmRrcConnEstabAtt');
+          return;
+        }
+        setBusy(true);
+        setLocalError(null);
+        onError(null);
+        try {
+          const payload = await postJson('/counter/save', {
+            name,
+            cnLabel: form.cnLabel.trim(),
+            family: form.family,
+            dataType: form.dataType.trim(),
+            agg: form.agg,
+            isVector: form.isVector || vectorFamily,
+            enabled: form.enabled,
+            note: form.note.trim(),
+          });
+          onSaved(payload);
+        } catch (error) {
+          setLocalError(error.message);
+        } finally {
+          setBusy(false);
+        }
+      };
+
+      return h(
+        Modal,
+        {
+          title: '新增计数器',
+          onClose,
+          footer: [
+            h('button', { key: 'cancel', className: 'dshkpiq-btn', onClick: onClose }, '取消'),
+            h('button', { key: 'save', className: 'dshkpiq-btn dshkpiq-btnPrimary', onClick: save, disabled: busy }, busy ? '保存中…' : '新增计数器'),
+          ],
+        },
+        localError ? h('div', { className: 'dshkpiq-banner dshkpiq-error' }, localError) : null,
+        h(
+          'div',
+          { className: 'dshkpiq-grid2' },
+          h(
+            'div',
+            { className: 'dshkpiq-field' },
+            h('span', { className: 'dshkpiq-label' }, '计数器名称'),
+            h('input', {
+              className: 'dshkpiq-input',
+              placeholder: 'pmRrcConnEstabAtt',
+              spellCheck: false,
+              value: form.name,
+              onChange: (event) => setForm({ ...form, name: event.target.value }),
+            }),
+          ),
+          h(
+            'div',
+            { className: 'dshkpiq-field' },
+            h('span', { className: 'dshkpiq-label' }, '中文说明'),
+            h('input', {
+              className: 'dshkpiq-input',
+              placeholder: 'RRC连接建立请求次数',
+              value: form.cnLabel,
+              onChange: (event) => setForm({ ...form, cnLabel: event.target.value }),
+            }),
+          ),
+          h(
+            'div',
+            { className: 'dshkpiq-field' },
+            h('span', { className: 'dshkpiq-label' }, '表族'),
+            h(
+              'select',
+              { className: 'dshkpiq-select', value: form.family, onChange: (event) => setForm({ ...form, family: event.target.value }) },
+              ...familyOptions.map((entry) => h('option', { key: entry.id, value: entry.id }, entry.label)),
+            ),
+          ),
+          h(
+            'div',
+            { className: 'dshkpiq-field' },
+            h('span', { className: 'dshkpiq-label' }, '聚合方式'),
+            h(
+              'select',
+              { className: 'dshkpiq-select', value: form.agg, onChange: (event) => setForm({ ...form, agg: event.target.value }) },
+              h('option', { value: 'sum' }, '求和 SUM'),
+              h('option', { value: 'max' }, '取最大 MAX'),
+              h('option', { value: 'min' }, '取最小 MIN'),
+            ),
+          ),
+          h(
+            'div',
+            { className: 'dshkpiq-field' },
+            h('span', { className: 'dshkpiq-label' }, '数据类型'),
+            h('input', {
+              className: 'dshkpiq-input',
+              placeholder: 'INTEGER / DECIMAL',
+              value: form.dataType,
+              onChange: (event) => setForm({ ...form, dataType: event.target.value }),
+            }),
+          ),
+          h(
+            'div',
+            { className: 'dshkpiq-field' },
+            h('span', { className: 'dshkpiq-label' }, '备注'),
+            h('input', {
+              className: 'dshkpiq-input',
+              placeholder: '选填',
+              value: form.note,
+              onChange: (event) => setForm({ ...form, note: event.target.value }),
+            }),
+          ),
+        ),
+        h(
+          'div',
+          { className: 'dshkpiq-hint', style: { marginTop: 12 } },
+          vectorFamily
+            ? '该表族的计数器按 DCVECTOR_INDEX 分桶存储，已自动标记为「向量型」：表达式里可以用 DCVECTOR_INDEX 条件挑选桶。'
+            : '聚合方式决定 SQL 里用 sum、max 还是 min 汇总这一天的小区值。峰值类（如最大连接用户数）必须选 MAX，否则汇总出的数字没有物理意义。',
+          selectedFamily.cell === false
+            ? h(
+                'div',
+                null,
+                '「基站级」表没有小区列，该计数器只能按地市或基站统计，也不能用小区或频段筛选。',
+              )
+            : null,
+        ),
+        h(
+          'div',
+          { className: 'dshkpiq-actions', style: { marginTop: 12 } },
+          h(
+            'label',
+            { className: 'dshkpiq-check' },
+            h('input', {
+              type: 'checkbox',
+              checked: form.isVector || vectorFamily,
+              disabled: vectorFamily,
+              onChange: (event) => setForm({ ...form, isVector: event.target.checked }),
+            }),
+            h('span', null, '向量型（按 DCVECTOR_INDEX 分桶）'),
+          ),
+          h(
+            'label',
+            { className: 'dshkpiq-check' },
+            h('input', {
+              type: 'checkbox',
+              checked: form.enabled,
+              onChange: (event) => setForm({ ...form, enabled: event.target.checked }),
+            }),
+            h('span', null, '启用'),
+          ),
+        ),
+      );
+    }
+
     function CounterTab(props) {
-      const { onNotice, onError } = props;
+      const { meta, onNotice, onError } = props;
       const [rows, setRows] = useState([]);
       const [total, setTotal] = useState(0);
       const [offset, setOffset] = useState(0);
@@ -3020,7 +3208,19 @@ window.__ModuleLoader__.load({
       const [enabled, setEnabled] = useState('');
       const [busy, setBusy] = useState(false);
       const [scan, setScan] = useState(null);
+      const [addOpen, setAddOpen] = useState(false);
       const limit = 200;
+      // The family list comes from /meta so a new physical table family appears
+      // here without a client change; the label fallback keeps an older host
+      // (which only reports three families) working.
+      const familyOptions = (meta && Array.isArray(meta.families) && meta.families.length
+        ? meta.families.map((entry) => ({
+            id: entry.id,
+            label: FAMILY_LABELS[entry.id] || entry.label || entry.id,
+            vector: entry.vector === true,
+            cell: entry.cell !== false,
+          }))
+        : Object.keys(FAMILY_LABELS).map((id) => ({ id, label: FAMILY_LABELS[id], vector: false, cell: true })));
 
       const load = useCallback(async () => {
         setBusy(true);
@@ -3084,6 +3284,34 @@ window.__ModuleLoader__.load({
         }
       };
 
+      const createCounter = async (payload) => {
+        const counter = (payload && payload.counter) || {};
+        setAddOpen(false);
+        onNotice(
+          payload && payload.created
+            ? `已新增计数器 ${counter.name || ''}`
+            : `计数器 ${counter.name || ''} 已存在，已更新它的说明与设置`,
+        );
+        // A new row lands on the last page at best, so search for it instead of
+        // leaving the user on page 1 wondering where it went.
+        setTerm(counter.name || '');
+        setFamily('');
+        setEnabled('');
+        setOffset(0);
+        await load();
+      };
+
+      const removeCounter = async (row) => {
+        if (!window.confirm(`确定删除计数器 ${row.name}？引用它的指标公式会变成未登记计数器。`)) return;
+        try {
+          const payload = await postJson('/counter/delete', { id: row.id });
+          onNotice(`已删除计数器 ${row.name}，剩余 ${payload.counters ?? 0} 个`);
+          await load();
+        } catch (error) {
+          onError(error.message);
+        }
+      };
+
       return h(
         'div',
         { className: 'dshkpiq-pane' },
@@ -3126,9 +3354,7 @@ window.__ModuleLoader__.load({
                     },
                   },
                   h('option', { value: '' }, '全部'),
-                  h('option', { value: 'plain' }, '普通型'),
-                  h('option', { value: 'vector' }, '向量型'),
-                  h('option', { value: 'relation' }, '邻区型'),
+                  ...familyOptions.map((entry) => h('option', { key: entry.id, value: entry.id }, entry.label)),
                 ),
               ),
               h(
@@ -3153,6 +3379,7 @@ window.__ModuleLoader__.load({
               h(
                 'div',
                 { className: 'dshkpiq-actions' },
+                h('button', { className: 'dshkpiq-btn dshkpiq-btnPrimary', onClick: () => setAddOpen(true) }, '新增计数器'),
                 h('button', { className: 'dshkpiq-btn', onClick: scanColumns }, '扫描库表列'),
                 h('button', { className: 'dshkpiq-btn', onClick: () => exportAll('xlsx') }, '导出 XLSX'),
                 h('button', { className: 'dshkpiq-btn', onClick: () => exportAll('csv') }, '导出 CSV'),
@@ -3221,6 +3448,7 @@ window.__ModuleLoader__.load({
                         h('th', { className: 'dshkpiq-key' }, '类型'),
                         h('th', { className: 'dshkpiq-key' }, '聚合'),
                         h('th', { className: 'dshkpiq-key' }, '向量'),
+                        h('th', { className: 'dshkpiq-key' }, ''),
                       ),
                     ),
                     h(
@@ -3245,6 +3473,19 @@ window.__ModuleLoader__.load({
                             AGG_LABELS[row.agg || 'sum'] || row.agg,
                           ),
                           h('td', { className: 'dshkpiq-key' }, row.isVector ? '是' : ''),
+                          h(
+                            'td',
+                            { className: 'dshkpiq-key' },
+                            h(
+                              'button',
+                              {
+                                className: 'dshkpiq-btn dshkpiq-btnDanger',
+                                title: '删除这个计数器',
+                                onClick: () => removeCounter(row),
+                              },
+                              '删除',
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -3253,6 +3494,14 @@ window.__ModuleLoader__.load({
               : h('div', { className: 'dshkpiq-empty' }, busy ? '加载中…' : '没有匹配的计数器'),
           ),
         ),
+        addOpen
+          ? h(CounterFormModal, {
+              familyOptions,
+              onClose: () => setAddOpen(false),
+              onSaved: createCounter,
+              onError,
+            })
+          : null,
       );
     }
 
@@ -4919,7 +5168,7 @@ window.__ModuleLoader__.load({
                 : tab === 'kpi'
                   ? h(KpiTab, { kpis, domains, reload, onNotice: notify, onError: fail })
                   : tab === 'counter'
-                    ? h(CounterTab, { onNotice: notify, onError: fail })
+                    ? h(CounterTab, { meta, onNotice: notify, onError: fail })
                     : tab === 'dashboard'
                       ? h(DashboardTab, { meta, kpis, onNotice: notify, onError: fail })
                       : tab === 'sql'
